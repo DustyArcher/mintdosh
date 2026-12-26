@@ -3411,7 +3411,10 @@ html:not(.light) .mx-shelf:not(.mx-band) { --mx-vbg: rgba(255,255,255,.085); }  
 .mx-vr { margin-top: 6px; display: flex; align-items: center; gap: 4px; font: 700 13px 'Manrope', sans-serif; color: var(--m-tx); font-variant-numeric: lining-nums; }
 .mx-vr small { font: 500 12.5px 'Manrope', sans-serif; color: var(--m-dim); }
 .mx-vp { margin-top: 6px; font: 500 13px 'Manrope', sans-serif; color: var(--m-mut); font-variant-numeric: lining-nums; } .mx-vp b { color: var(--m-tx); font-weight: 800; }
-.mx-vcall { margin-top: 8px; display: flex; align-items: center; gap: 6px; font: 500 12px 'Manrope', sans-serif; color: var(--m-dim); }
+.mx-vfoot { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mx-vcall { display: flex; align-items: center; gap: 6px; font: 500 12px 'Manrope', sans-serif; color: var(--m-dim); }
+.mx-contact { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 1px solid var(--m-line); color: var(--m-tx); font: 700 12px 'Manrope', sans-serif; text-decoration: none; transition: background-color .4s ease, color .4s ease, border-color .4s ease; }
+.mx-contact:hover { background: var(--m-tx); color: var(--mx-card); border-color: var(--m-tx); }
 /* "Pick up where you left off": tabs on the left */
 .mx-pick { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px; align-items: start; }
 .mx-tabs { display: grid; gap: 4px; }
@@ -3510,13 +3513,14 @@ html.light .vm-box { --vm-bg:#fff; --vm-tx:#15191f; --vm-dim:#6b7079; --vm-line:
 .vm-av { width: 40px; height: 40px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #e8e4dc; color: #15191f; font: 700 13px 'Manrope', sans-serif; }
 .vm-av img { width: 100%; height: 100%; object-fit: cover; }
 .vm-by div { flex: 1; min-width: 0; } .vm-by b { display: block; font: 700 14px 'Manrope', sans-serif; } .vm-by small { display: block; font: 500 12px 'Manrope', sans-serif; color: var(--vm-dim); }
-.vm-follow { height: 34px; padding: 0 14px; margin: 0; border: 0; border-radius: 999px; background: var(--vm-tx); color: var(--vm-bg); font: 700 12.5px 'Manrope', sans-serif; cursor: pointer; transition: background-color .4s ease, color .4s ease; }
+.vm-follow { height: 28px; padding: 0 14px; margin: 0; border: 0; border-radius: 999px; background: var(--vm-tx); color: var(--vm-bg); font: 700 12.5px 'Manrope', sans-serif; cursor: pointer; transition: background-color .4s ease, color .4s ease; }
 .vm-follow[aria-pressed="true"] { background: var(--vm-field); color: var(--vm-tx); }
-.vm-acts { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-.vm-pill { display: inline-flex; border-radius: 999px; background: var(--vm-field); overflow: hidden; }
-.vm-act { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; margin: 0; border: 0; border-radius: 999px; background: var(--vm-field); color: var(--vm-tx); font: 700 12.5px 'Manrope', sans-serif; font-variant-numeric: lining-nums; cursor: pointer; transition: background-color .3s ease, color .3s ease; }
-.vm-pill .vm-act { border-radius: 0; } .vm-pill .vm-act + .vm-act { border-left: 1px solid var(--vm-line); }
-.vm-act:hover { filter: brightness(1.08); }
+.vm-acts { margin-top: 14px; display: flex; align-items: center; gap: 4px; margin-left: -8px; }
+.vm-pill { display: inline-flex; }
+.vm-act { display: inline-flex; align-items: center; gap: 6px; height: 38px; min-width: 38px; justify-content: center; padding: 0 8px; margin: 0; border: 0; border-radius: 999px; background: none; color: var(--vm-tx); font: 700 12.5px 'Manrope', sans-serif; font-variant-numeric: lining-nums; cursor: pointer; transition: background-color .3s ease, color .3s ease; }
+
+.vm-act:hover { background: var(--vm-field); }
+.vm-act svg { width: 20px; height: 20px; }
 .vm-act[aria-pressed="true"] { color: #d4a83c; } .vm-act[aria-pressed="true"] svg { fill: currentColor; }
 .vm-desc { margin-top: 16px; padding: 14px; border-radius: 10px; background: var(--vm-soft); font: 400 13.5px/1.6 'Manrope', sans-serif; color: var(--vm-tx); }
 .vm-desc a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
@@ -3562,8 +3566,8 @@ html:not(.light) .vm-cadd button { background: #fff; color: #15191f; }
     '<div class="vm-stage"><div class="vm-art" id="vmArt"></div><span class="vm-chip">Sample clip</span><button type="button" class="vm-big" id="vmBig" aria-label="Play">' + IC.play + '</button>' +
     '<div class="vm-ctl"><button type="button" id="vmPP" aria-label="Play">' + IC.p + '</button><div class="vm-bar" id="vmBar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" tabindex="0"><i id="vmFill"></i></div><span class="vm-time" id="vmTime">0:00 / 0:00</span><button type="button" aria-label="Sound">' + IC.vol + '</button></div></div>' +
     '<div class="vm-side"><h2 id="vmT"></h2><div class="vm-by"><span class="vm-av" id="vmAv"></span><div><b id="vmBy"></b><small id="vmInd"></small></div><button type="button" class="vm-follow" id="vmFollow" aria-pressed="false">Follow</button></div>' +
-    '<div class="vm-acts"><span class="vm-pill"><button type="button" class="vm-act" id="vmLike" aria-pressed="false">' + IC.like + '<span id="vmLikes"></span></button><button type="button" class="vm-act" id="vmDis" aria-pressed="false" aria-label="Dislike">' + IC.dis + '</button></span>' +
-    '<button type="button" class="vm-act" id="vmCmtBtn">' + IC.cmt + 'Comment</button><button type="button" class="vm-act" id="vmShare">' + IC.share + 'Share</button><button type="button" class="vm-act" id="vmSave" aria-pressed="false">' + IC.save + '<span>Save</span></button></div>' +
+    '<div class="vm-acts"><span class="vm-pill"><button type="button" class="vm-act" id="vmLike" aria-pressed="false" aria-label="Like" title="Like">' + IC.like + '<span id="vmLikes"></span></button><button type="button" class="vm-act" id="vmDis" aria-pressed="false" aria-label="Dislike" title="Dislike">' + IC.dis + '</button></span>' +
+    '<button type="button" class="vm-act" id="vmCmtBtn" aria-label="Comment" title="Comment">' + IC.cmt + '</button><button type="button" class="vm-act" id="vmShare" aria-label="Share" title="Share">' + IC.share + '</button><button type="button" class="vm-act" id="vmSave" aria-pressed="false" aria-label="Save" title="Save">' + IC.save + '<span class="ms-sr">Save</span></button></div>' +
     '<p class="vm-desc" id="vmDesc"></p><section class="vm-cmts"><h3>Comments <small id="vmCN"></small></h3><form class="vm-cadd" id="vmForm"><label class="ms-sr" for="vmIn">Add a comment</label><input id="vmIn" placeholder="Add a comment…" maxlength="300" autocomplete="off"><button type="submit">Post</button></form><div class="vm-cl" id="vmCl"></div></section></div></div>';
   document.body.appendChild(vm);
   var toast = document.createElement('div'); toast.className = 'vm-toast'; toast.setAttribute('role', 'status'); document.body.appendChild(toast);
