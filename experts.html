@@ -3397,6 +3397,11 @@ html.light .hc-tile { box-shadow: 0 1px 2px rgba(21,25,31,.04), 0 8px 20px rgba(
 .hc-tile .mx-badges { margin-top: 8px; }
 .hc-tile p { margin-top: 10px; padding-right: 30px; font: 400 13.5px/1.55 'Manrope', sans-serif; color: var(--m-mut); }
 .hc-go { position: absolute; right: 16px; bottom: 16px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--m-line); display: grid; place-items: center; color: var(--m-tx); font-style: normal; }
+/* panel colours: light = the blue of the 'Have a skill?' strip with white cards; dark = navy panel with dark grey cards */
+html.light .hc-box { background: linear-gradient(98deg, #d9e8f8 0%, #c4d9f1 40%, #aec8e8 100%); border-color: transparent; }
+html.light .hc-tile { background: #fff; border-color: rgba(255,255,255,.7); }
+.hc-box { background: linear-gradient(98deg, #1b3555 0%, #152c48 45%, #10223a 100%); border-color: rgba(255,255,255,.08); }
+.hc-tile { background: #2a3749; border-color: rgba(255,255,255,.1); }
 @media (max-width: 1040px) { .hc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .hc-box { padding: 28px 18px; } .hc-grid { grid-template-columns: 1fr; } }
 
