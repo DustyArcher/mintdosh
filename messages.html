@@ -1175,7 +1175,7 @@ html.light .cs-note { color: #5d6470; }
     <aside class="ib-list" aria-label="Conversations">
       <div class="ib-lh"><h1>Messages</h1><button type="button" class="ib-ic" id="ibSearchBtn" aria-label="Search conversations"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></svg></button></div>
       <div class="ib-srch" id="ibSearch" hidden><input id="ibQ" type="search" placeholder="Search by name or job" aria-label="Search conversations"></div>
-      <div class="ib-chips" role="group" aria-label="Show"><button type="button" class="ib-chip on" data-f="all">All</button><button type="button" class="ib-chip" data-f="unread">Unread</button><button type="button" class="ib-chip" data-f="starred"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Starred</button></div>
+      <div class="ib-chips" role="group" aria-label="Show"><button type="button" class="ib-chip on" data-f="all">All</button><button type="button" class="ib-chip" data-f="unread">Unread</button><button type="button" class="ib-chip" data-f="starred"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Starred</button><button type="button" class="ib-chip" data-f="archived">Archived</button></div>
       <div class="ib-convs" id="ibConvs" role="list"></div>
     </aside>
     <div class="ib-thread" aria-label="Conversation">
@@ -1183,8 +1183,10 @@ html.light .cs-note { color: #5d6470; }
         <button type="button" class="ib-ic ib-back" id="ibBack" aria-label="Back to conversations"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <span class="ib-av ib-avl" id="ibAv"></span>
         <div class="ib-who"><b id="ibName"></b><small><i class="ib-dot"></i><span id="ibStatus">Online</span><span class="ib-sep"></span><span id="ibLocal"></span></small></div>
-        <div class="ib-acts"><button type="button" class="ib-sq" id="ibStar" aria-pressed="false" aria-label="Star this conversation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button><button type="button" class="ib-sq" id="ibInfo" aria-label="Show job details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM15 4v16"/></svg></button></div>
+        <div class="ib-acts"><button type="button" class="ib-sq" id="ibStar" aria-pressed="false" aria-label="Star this conversation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button><button type="button" class="ib-sq" id="ibInfo" aria-label="Show job details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM15 4v16"/></svg></button><span class="ib-mw"><button type="button" class="ib-sq" id="ibMore" aria-label="More options" aria-haspopup="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
+          <div class="ib-menu" id="ibMenu" role="menu" hidden><button type="button" role="menuitem" data-act="unread"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg><span>Mark as unread</span></button><button type="button" role="menuitem" data-act="archive"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/></svg><span id="ibArchLbl">Move to archive</span></button><button type="button" role="menuitem" class="ib-del" data-act="delete"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Delete chat</span></button></div></span></div>
       </div>
+      <div class="ib-none" id="ibNone" hidden><b>No conversation open</b><span>Pick a chat on the left, or open a job and make an offer.</span></div>
       <div class="ib-tabs" role="tablist"><button type="button" class="ib-tab on" data-tab="all" role="tab" aria-selected="true">All</button><button type="button" class="ib-tab" data-tab="offers" role="tab" aria-selected="false">Offers</button></div>
       <div class="ib-msgs" id="ibMsgs" aria-live="polite"></div>
       <form class="ib-comp" id="ibComp" autocomplete="off">
@@ -1207,6 +1209,8 @@ html.light .cs-note { color: #5d6470; }
     </aside>
   </div>
   <p class="ib-note">Sample conversations. Messages are kept in this page only.</p>
+  <div class="ib-confirm" id="ibConfirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="ibCT" aria-describedby="ibCD"><div class="ib-cbox"><h3 id="ibCT">Delete this chat?</h3><p id="ibCD"></p><div class="ib-cbtns"><button type="button" id="ibCNo">Cancel</button><button type="button" class="ib-cyes" id="ibCYes">Delete chat</button></div></div></div>
+  <div class="ib-toast" id="ibToast" role="status" hidden><span id="ibTT"></span><button type="button" id="ibUndo">Undo</button></div>
 </section>
 
 <!-- ═════════ HERO ═════════ -->
@@ -1482,7 +1486,7 @@ html.light .cs-note { color: #5d6470; }
 </section>
 <section class="mint mint-sec">
   <div class="mint-hd"><div><h2>Watch their work</h2><p>Short videos from providers, before you book. Sample clips.</p></div><div class="mint-arrs"><button type="button" class="ms-arr" data-slide="mvTrack" data-dir="-1" aria-label="Previous videos"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 2L3.5 5l3 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" class="ms-arr" data-slide="mvTrack" data-dir="1" aria-label="Next videos"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div></div>
-  <div class="mint-view"><div class="ms-track" id="mvTrack" data-step="306" data-show="4"><div class="mv-card"><div class="mv-th" style="--glow:rgba(241,154,184,.35)"><span class="mv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><em>Music</em><small>0:58</small></div><b>A first piano lesson</b><span>Priya N. · Music</span></div><div class="mv-card"><div class="mv-th" style="--glow:rgba(227,196,110,.35)"><span class="mv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><em>Tutoring</em><small>1:12</small></div><b>Solving an HSC maths question</b><span>Liam O. · Tutoring</span></div><div class="mv-card"><div class="mv-th" style="--glow:rgba(79,211,160,.35)"><span class="mv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><em>Tech</em><small>0:45</small></div><b>Building a site in a day</b><span>Ana R. · Tech</span></div><div class="mv-card"><div class="mv-th" style="--glow:rgba(157,182,240,.35)"><span class="mv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><em>Mentoring</em><small>1:40</small></div><b>Acing your first interview</b><span>Kofi A. · Mentoring</span></div><div class="mv-card"><div class="mv-th" style="--glow:rgba(231,162,124,.35)"><span class="mv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><em>Trades</em><small>1:30</small></div><b>A deck, start to finish</b><span>Josh T. · Trades</span></div><div class="mv-card"><div class="mv-th" style="--glow:rgba(241,154,184,.35)"><span class="mv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><em>Music</em><small>0:52</small></div><b>Three chords in ten minutes</b><span>Mei L. · Music</span></div><div class="mv-card"><div class="mv-th" style="--glow:rgba(227,196,110,.35)"><span class="mv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><em>Tutoring</em><small>1:05</small></div><b>Coding for kids: a first game</b><span>Sam K. · Tutoring</span></div></div></div>
+  <div class="mint-view"><div class="ms-track" id="mvTrack" data-step="306" data-show="4"><div class="mv-card" role="button" tabindex="0" aria-label="Play: A first piano lesson" data-v data-vkind="wide" data-vt="A first piano lesson" data-vby="Priya N." data-vind="Music" data-vdur="0:58"><div class="mv-th" style="--glow:rgba(241,154,184,.35)"><span class="mv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><em>Music</em><small>0:58</small></div><b>A first piano lesson</b><span>Priya N. · Music</span></div><div class="mv-card" role="button" tabindex="0" aria-label="Play: Solving an HSC maths question" data-v data-vkind="wide" data-vt="Solving an HSC maths question" data-vby="Liam O." data-vind="Tutoring" data-vdur="1:12"><div class="mv-th" style="--glow:rgba(227,196,110,.35)"><span class="mv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><em>Tutoring</em><small>1:12</small></div><b>Solving an HSC maths question</b><span>Liam O. · Tutoring</span></div><div class="mv-card" role="button" tabindex="0" aria-label="Play: Building a site in a day" data-v data-vkind="wide" data-vt="Building a site in a day" data-vby="Ana R." data-vind="Tech" data-vdur="0:45"><div class="mv-th" style="--glow:rgba(79,211,160,.35)"><span class="mv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><em>Tech</em><small>0:45</small></div><b>Building a site in a day</b><span>Ana R. · Tech</span></div><div class="mv-card" role="button" tabindex="0" aria-label="Play: Acing your first interview" data-v data-vkind="wide" data-vt="Acing your first interview" data-vby="Kofi A." data-vind="Mentoring" data-vdur="1:40"><div class="mv-th" style="--glow:rgba(157,182,240,.35)"><span class="mv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><em>Mentoring</em><small>1:40</small></div><b>Acing your first interview</b><span>Kofi A. · Mentoring</span></div><div class="mv-card" role="button" tabindex="0" aria-label="Play: A deck, start to finish" data-v data-vkind="wide" data-vt="A deck, start to finish" data-vby="Josh T." data-vind="Trades" data-vdur="1:30"><div class="mv-th" style="--glow:rgba(231,162,124,.35)"><span class="mv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><em>Trades</em><small>1:30</small></div><b>A deck, start to finish</b><span>Josh T. · Trades</span></div><div class="mv-card" role="button" tabindex="0" aria-label="Play: Three chords in ten minutes" data-v data-vkind="wide" data-vt="Three chords in ten minutes" data-vby="Mei L." data-vind="Music" data-vdur="0:52"><div class="mv-th" style="--glow:rgba(241,154,184,.35)"><span class="mv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><em>Music</em><small>0:52</small></div><b>Three chords in ten minutes</b><span>Mei L. · Music</span></div><div class="mv-card" role="button" tabindex="0" aria-label="Play: Coding for kids: a first game" data-v data-vkind="wide" data-vt="Coding for kids: a first game" data-vby="Sam K." data-vind="Tutoring" data-vdur="1:05"><div class="mv-th" style="--glow:rgba(227,196,110,.35)"><span class="mv-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><em>Tutoring</em><small>1:05</small></div><b>Coding for kids: a first game</b><span>Sam K. · Tutoring</span></div></div></div>
 </section>
 
 </div>
@@ -3515,6 +3519,165 @@ html:not(.light) .mx-jgo { background: #fff; color: #15191f; }
 </script>
 
 <style>
+/* ═════════ VIDEO POP-UP ═════════ */
+.vm { position: fixed; z-index: 400; left: 0; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; padding: 32px; background: rgba(6,10,16,.55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; transition: opacity .45s ease; }
+.vm[hidden] { display: none; }
+.vm.open { opacity: 1; }
+.vm-box { position: relative; width: min(1120px, 100%); max-height: calc(100vh - 64px); display: grid; grid-template-columns: minmax(0, 1fr) 360px; border-radius: 16px; overflow: hidden; background: var(--vm-bg); color: var(--vm-tx); box-shadow: 0 40px 100px rgba(0,0,0,.45); transform: translateY(14px) scale(.98); transition: transform .55s cubic-bezier(.25,.8,.25,1); --vm-bg:#0f1724; --vm-tx:#f2f5f9; --vm-dim:#8f9aab; --vm-line:rgba(255,255,255,.12); --vm-soft:#16202e; --vm-field:#1b2635; }
+html.light .vm-box { --vm-bg:#fff; --vm-tx:#15191f; --vm-dim:#6b7079; --vm-line:#e7e3da; --vm-soft:#f6f7f9; --vm-field:#f1f2f4; }
+.vm.open .vm-box { transform: none; }
+.vm.short .vm-box { width: min(860px, 100%); grid-template-columns: auto 360px; }
+.vm-stage { position: relative; background: #05080d; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.vm-art { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
+@supports not (aspect-ratio: 1) { .vm-art { height: 0; padding-bottom: 56.25%; } }
+.vm.short .vm-art { width: auto; height: min(78vh, 720px); aspect-ratio: 9 / 16; }
+@supports not (aspect-ratio: 1) { .vm.short .vm-art { width: min(44vh, 405px); height: min(78vh, 720px); padding-bottom: 0; } }
+.vm-art > * { position: absolute !important; left: 0; top: 0; width: 100% !important; height: 100% !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; }
+.vm-art .mx-hook { font-size: 26px; left: 8%; right: 8%; top: 7%; }
+.vm-art .mx-ban { font-size: 40px; }
+.vm-art .mv-th em { background: #4fd3a0; color: #0b1a14; font-size: 13px; left: 18px; top: 18px; padding: 6px 12px; }
+.vm-art .mx-play, .vm-art .mx-dur, .vm-art .mv-play, .vm-art .mv-th small, .vm-art .mx-vplay { display: none !important; }
+.vm-art .mv-th, html.light .vm-art .mv-th { display: grid; place-items: center; background: radial-gradient(70% 90% at 30% 20%, var(--glow), transparent 70%), #172236 !important; }
+.vm-art > .vm-cap { position: absolute !important; left: 50%; top: 28%; width: auto !important; height: auto !important; transform: translate(-50%, -50%); max-width: 70%; text-align: center; font: 800 30px/1.15 'Manrope', sans-serif; color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.4); pointer-events: none; }
+.vm-big { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.94); color: #0f1724; display: grid; place-items: center; cursor: pointer; transition: opacity .4s ease, transform .4s ease; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.vm-big:hover { transform: scale(1.05); }
+.vm.playing .vm-big { opacity: 0; pointer-events: none; }
+.vm-chip { position: absolute; z-index: 2; right: 14px; top: 14px; padding: 5px 10px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; font: 700 11px 'Manrope', sans-serif; letter-spacing: .04em; }
+.vm-ctl { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 30px 16px 14px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.65)); color: #fff; }
+.vm-ctl button { width: 34px; height: 34px; padding: 0; margin: 0; border: 0; border-radius: 50%; background: none; color: #fff; display: grid; place-items: center; cursor: pointer; }
+.vm-ctl button:hover { background: rgba(255,255,255,.14); }
+.vm-bar { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.3); cursor: pointer; position: relative; }
+.vm-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 4px; background: #f5c542; }
+.vm-time { font: 700 12px 'Manrope', sans-serif; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.vm-x { position: absolute; z-index: 5; right: 14px; top: 14px; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: var(--vm-field); color: var(--vm-tx); display: grid; place-items: center; cursor: pointer; }
+.vm-side { display: flex; flex-direction: column; min-height: 0; max-height: calc(100vh - 64px); overflow-y: auto; padding: 22px 22px 18px; }
+.vm-side h2 { padding-right: 44px; font: 700 19px/1.3 'Manrope', sans-serif; }
+.vm-by { margin-top: 14px; display: flex; align-items: center; gap: 10px; }
+.vm-av { width: 40px; height: 40px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #e8e4dc; color: #15191f; font: 700 13px 'Manrope', sans-serif; }
+.vm-av img { width: 100%; height: 100%; object-fit: cover; }
+.vm-by div { flex: 1; min-width: 0; } .vm-by b { display: block; font: 700 14px 'Manrope', sans-serif; } .vm-by small { display: block; font: 500 12px 'Manrope', sans-serif; color: var(--vm-dim); }
+.vm-follow { height: 34px; padding: 0 14px; margin: 0; border: 0; border-radius: 999px; background: var(--vm-tx); color: var(--vm-bg); font: 700 12.5px 'Manrope', sans-serif; cursor: pointer; transition: background-color .4s ease, color .4s ease; }
+.vm-follow[aria-pressed="true"] { background: var(--vm-field); color: var(--vm-tx); }
+.vm-acts { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.vm-pill { display: inline-flex; border-radius: 999px; background: var(--vm-field); overflow: hidden; }
+.vm-act { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; margin: 0; border: 0; border-radius: 999px; background: var(--vm-field); color: var(--vm-tx); font: 700 12.5px 'Manrope', sans-serif; font-variant-numeric: lining-nums; cursor: pointer; transition: background-color .3s ease, color .3s ease; }
+.vm-pill .vm-act { border-radius: 0; } .vm-pill .vm-act + .vm-act { border-left: 1px solid var(--vm-line); }
+.vm-act:hover { filter: brightness(1.08); }
+.vm-act[aria-pressed="true"] { color: #d4a83c; } .vm-act[aria-pressed="true"] svg { fill: currentColor; }
+.vm-desc { margin-top: 16px; padding: 14px; border-radius: 10px; background: var(--vm-soft); font: 400 13.5px/1.6 'Manrope', sans-serif; color: var(--vm-tx); }
+.vm-desc a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.vm-cmts { margin-top: 18px; }
+.vm-cmts h3 { font: 700 15px 'Manrope', sans-serif; } .vm-cmts h3 small { margin-left: 6px; font: 500 12px 'Manrope', sans-serif; color: var(--vm-dim); }
+.vm-cadd { margin-top: 12px; display: flex; gap: 8px; }
+.vm-cadd input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--vm-line); border-radius: 8px; background: var(--vm-bg); color: var(--vm-tx); font: 500 13.5px 'Manrope', sans-serif; }
+.vm-cadd button { height: 40px; padding: 0 14px; margin: 0; border: 0; border-radius: 0; background: #15191f; color: #fff; font: 700 12.5px 'Manrope', sans-serif; cursor: pointer; }
+html:not(.light) .vm-cadd button { background: #fff; color: #15191f; }
+.vm-cl { margin-top: 6px; }
+.vm-c { display: flex; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--vm-line); opacity: 0; animation: ibIn .5s ease forwards; }
+.vm-c:last-child { border-bottom: 0; }
+.vm-c .vm-av { width: 30px; height: 30px; font-size: 10.5px; }
+.vm-c b { font: 700 13px 'Manrope', sans-serif; } .vm-c small { margin-left: 6px; font: 500 11.5px 'Manrope', sans-serif; color: var(--vm-dim); }
+.vm-c p { margin-top: 3px; font: 400 13.5px/1.5 'Manrope', sans-serif; color: var(--vm-tx); overflow-wrap: anywhere; }
+.vm-toast { position: fixed; z-index: 420; left: 50%; bottom: 28px; transform: translate(-50%, 10px); padding: 10px 16px; border-radius: 999px; background: #15191f; color: #fff; font: 600 13px 'Manrope', sans-serif; opacity: 0; transition: opacity .4s ease, transform .4s ease; pointer-events: none; }
+.vm-toast.on { opacity: 1; transform: translate(-50%, 0); }
+@keyframes ibIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.mv-card { cursor: pointer; } .mv-card:focus-visible, .mx-vplay:focus-visible { outline: 2px solid #d4a83c; outline-offset: 3px; }
+.mx-vplay { cursor: pointer; transition: transform .4s ease; } .mx-vplay:hover { transform: scale(1.1); }
+@media (max-width: 900px) {
+  .vm { padding: 0; align-items: stretch; }
+  .vm-box, .vm.short .vm-box { width: 100%; max-height: none; height: 100%; border-radius: 0; grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .vm.short .vm-art { height: min(62vh, 560px); }
+  .vm-side { max-height: none; }
+  .vm-x { background: rgba(0,0,0,.55); color: #fff; }
+  .vm-chip { left: 14px; right: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .vm, .vm-box, .vm-c { transition: none; animation: none; opacity: 1; } }
+</style>
+
+<script>
+/* ═════════ VIDEO POP-UP: opens from any [data-v] (Watch their work, Shorts, service previews) ═════════ */
+(function () {
+  var I = function (d, w, f) { return '<svg width="' + (w || 18) + '" height="' + (w || 18) + '" viewBox="0 0 24 24" fill="' + (f || 'none') + '" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  var IC = { play: '<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', p: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', pause: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+    x: I('M6 6l12 12M18 6L6 18'), like: I('M7 11v9H4v-9zM7 11l4-7c1.2 0 2 .9 2 2v3h5.2a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17 20H7'), dis: I('M17 13V4h3v9zM17 13l-4 7c-1.2 0-2-.9-2-2v-3H5.8a2 2 0 0 1-2-2.3l1.2-7A2 2 0 0 1 7 4h10'),
+    share: I('M18 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1'), save: I('M6 3h12v18l-6-4-6 4z'), cmt: I('M4 5h16v11H9l-5 4z'), vol: I('M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7') };
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var SAMPLE = [['Mia T.', 'MT', 'So clear and easy to follow, thank you!', '2 days ago'], ['Jordan K.', 'JK', 'Booked a session after watching this.', '5 days ago'], ['Ava P.', 'AP', 'Love the energy in this one 🙌', '1 week ago']];
+  var vm = document.createElement('div'); vm.className = 'vm'; vm.hidden = true; vm.setAttribute('role', 'dialog'); vm.setAttribute('aria-modal', 'true'); vm.setAttribute('aria-labelledby', 'vmT');
+  vm.innerHTML = '<div class="vm-box"><button type="button" class="vm-x" aria-label="Close">' + IC.x + '</button>' +
+    '<div class="vm-stage"><div class="vm-art" id="vmArt"></div><span class="vm-chip">Sample clip</span><button type="button" class="vm-big" id="vmBig" aria-label="Play">' + IC.play + '</button>' +
+    '<div class="vm-ctl"><button type="button" id="vmPP" aria-label="Play">' + IC.p + '</button><div class="vm-bar" id="vmBar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" tabindex="0"><i id="vmFill"></i></div><span class="vm-time" id="vmTime">0:00 / 0:00</span><button type="button" aria-label="Sound">' + IC.vol + '</button></div></div>' +
+    '<div class="vm-side"><h2 id="vmT"></h2><div class="vm-by"><span class="vm-av" id="vmAv"></span><div><b id="vmBy"></b><small id="vmInd"></small></div><button type="button" class="vm-follow" id="vmFollow" aria-pressed="false">Follow</button></div>' +
+    '<div class="vm-acts"><span class="vm-pill"><button type="button" class="vm-act" id="vmLike" aria-pressed="false">' + IC.like + '<span id="vmLikes"></span></button><button type="button" class="vm-act" id="vmDis" aria-pressed="false" aria-label="Dislike">' + IC.dis + '</button></span>' +
+    '<button type="button" class="vm-act" id="vmCmtBtn">' + IC.cmt + 'Comment</button><button type="button" class="vm-act" id="vmShare">' + IC.share + 'Share</button><button type="button" class="vm-act" id="vmSave" aria-pressed="false">' + IC.save + '<span>Save</span></button></div>' +
+    '<p class="vm-desc" id="vmDesc"></p><section class="vm-cmts"><h3>Comments <small id="vmCN"></small></h3><form class="vm-cadd" id="vmForm"><label class="ms-sr" for="vmIn">Add a comment</label><input id="vmIn" placeholder="Add a comment…" maxlength="300" autocomplete="off"><button type="submit">Post</button></form><div class="vm-cl" id="vmCl"></div></section></div></div>';
+  document.body.appendChild(vm);
+  var toast = document.createElement('div'); toast.className = 'vm-toast'; toast.setAttribute('role', 'status'); document.body.appendChild(toast);
+  function say(t) { toast.textContent = t; toast.classList.add('on'); clearTimeout(say._t); say._t = setTimeout(function () { toast.classList.remove('on'); }, 2200); }
+  var $ = function (id) { return document.getElementById(id); };
+  var dur = 60, pos = 0, timer = null, last = null, opener = null, likes = 0, cmts = [];
+  function fmt(t) { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
+  function draw() { $('vmFill').style.width = (pos / dur * 100) + '%'; $('vmTime').textContent = fmt(pos) + ' / ' + fmt(dur); $('vmBar').setAttribute('aria-valuenow', Math.round(pos / dur * 100)); }
+  function tick(ts) { if (!last) last = ts; pos += (ts - last) / 1000; last = ts; if (pos >= dur) { pos = dur; stop(); } draw(); if (timer) timer = requestAnimationFrame(tick); }
+  function play() { if (pos >= dur) pos = 0; vm.classList.add('playing'); $('vmPP').innerHTML = IC.pause; $('vmPP').setAttribute('aria-label', 'Pause'); last = null; timer = requestAnimationFrame(tick); }
+  function stop() { vm.classList.remove('playing'); $('vmPP').innerHTML = IC.p; $('vmPP').setAttribute('aria-label', 'Play'); if (timer) cancelAnimationFrame(timer); timer = null; }
+  function cmtHtml(c) { return '<div class="vm-c"><span class="vm-av">' + esc(c[1]) + '</span><div><b>' + esc(c[0]) + '</b><small>' + esc(c[3]) + '</small><p>' + esc(c[2]) + '</p></div></div>'; }
+  function cmtsDraw() { $('vmCl').innerHTML = cmts.map(cmtHtml).join(''); $('vmCN').textContent = cmts.length + ' · sample'; }
+  function open(el) {
+    var d = el.dataset, card = el.closest('.mv-card, .mx-sc, .mx-vc') || el;
+    var art = card.querySelector('.mv-th, .mx-sth, .mx-vth');
+    var clone = art ? art.cloneNode(true) : document.createElement('div');
+    if (clone.tagName === 'A') { var div = document.createElement('div'); div.className = clone.className; div.setAttribute('style', clone.getAttribute('style') || ''); div.innerHTML = clone.innerHTML; clone = div; }
+    clone.querySelectorAll('[data-v]').forEach(function (x) { x.removeAttribute('data-v'); });
+    $('vmArt').innerHTML = ''; $('vmArt').appendChild(clone);
+    if (art && art.classList.contains('mv-th')) { var cap = document.createElement('div'); cap.className = 'vm-cap'; cap.textContent = d.vt; $('vmArt').appendChild(cap); }
+    vm.classList.toggle('short', d.vkind === 'short');
+    var p = (d.vdur || '1:00').split(':'); dur = (+p[0]) * 60 + (+p[1] || 0); pos = 0; stop(); draw();
+    $('vmT').textContent = d.vt; $('vmBy').textContent = d.vby; $('vmInd').textContent = d.vind;
+    var img = card.querySelector('.mx-face img, .mx-bface img, .mx-av img');
+    var ini = d.vby.split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+    $('vmAv').innerHTML = img ? '<img alt="" src="' + img.src + '">' : esc(ini);
+    likes = 40 + (d.vt.length * 7) % 160; ['vmLike', 'vmDis', 'vmSave', 'vmFollow'].forEach(function (id) { $(id).setAttribute('aria-pressed', 'false'); });
+    $('vmFollow').textContent = 'Follow'; $('vmSave').querySelector('span').textContent = 'Save'; $('vmLikes').textContent = likes;
+    var svc = document.querySelector('.nav a[href*="services"]'), first = d.vby.split(' ')[0];
+    $('vmDesc').innerHTML = 'A short look at ' + esc(d.vby) + ' at work in ' + esc(d.vind.toLowerCase()) + '. Like what you see? ' + (svc ? '<a href="' + svc.getAttribute('href').split('?')[0] + '?q=' + encodeURIComponent(first) + '">See ' + esc(first) + '’s services</a>' : '');
+    cmts = SAMPLE.slice(); cmtsDraw();
+    opener = document.activeElement; vm.hidden = false; document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(function () { vm.classList.add('open'); $('vmBig').focus(); });
+  }
+  function close() { stop(); vm.classList.remove('open'); document.documentElement.style.overflow = ''; setTimeout(function () { vm.hidden = true; $('vmArt').innerHTML = ''; }, 450); if (opener && opener.focus) opener.focus(); }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-v]'); if (!t || vm.contains(t)) return;
+    e.preventDefault(); e.stopPropagation(); open(t);
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (!vm.hidden) { if (e.key === 'Escape') close(); if (e.key === ' ' && e.target === $('vmBar')) { e.preventDefault(); timer ? stop() : play(); } return; }
+    var t = e.target.closest && e.target.closest('[data-v]'); if (t && (e.key === 'Enter' || e.key === ' ') && t.tagName !== 'BUTTON') { e.preventDefault(); open(t); }
+  });
+  vm.addEventListener('click', function (e) { if (e.target === vm) close(); });
+  vm.querySelector('.vm-x').addEventListener('click', close);
+  $('vmBig').addEventListener('click', play);
+  $('vmPP').addEventListener('click', function () { timer ? stop() : play(); });
+  $('vmBar').addEventListener('click', function (e) { var r = this.getBoundingClientRect(); pos = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * dur; draw(); });
+  $('vmBar').addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { pos = Math.min(dur, pos + 5); draw(); } if (e.key === 'ArrowLeft') { pos = Math.max(0, pos - 5); draw(); } });
+  $('vmLike').addEventListener('click', function () { var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on); if (on && $('vmDis').getAttribute('aria-pressed') === 'true') $('vmDis').setAttribute('aria-pressed', 'false'); $('vmLikes').textContent = likes + (on ? 1 : 0); });
+  $('vmDis').addEventListener('click', function () { var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on); if (on) { $('vmLike').setAttribute('aria-pressed', 'false'); $('vmLikes').textContent = likes; } });
+  $('vmSave').addEventListener('click', function () { var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on); this.querySelector('span').textContent = on ? 'Saved' : 'Save'; say(on ? 'Saved to your list' : 'Removed from your list'); });
+  $('vmFollow').addEventListener('click', function () { var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on); this.textContent = on ? 'Following' : 'Follow'; });
+  $('vmCmtBtn').addEventListener('click', function () { $('vmIn').focus(); });
+  $('vmShare').addEventListener('click', function () {
+    var url = location.href.split('#')[0], title = $('vmT').textContent;
+    if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
+    var done = function () { say('Link copied'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { say(url); }); else say(url);
+  });
+  $('vmForm').addEventListener('submit', function (e) { e.preventDefault(); var v = $('vmIn').value.trim(); if (!v) return; cmts.unshift(['You', 'ME', v, 'just now']); $('vmIn').value = ''; cmtsDraw(); });
+  /* keep focus inside the pop-up */
+  vm.addEventListener('keydown', function (e) { if (e.key !== 'Tab') return; var f = vm.querySelectorAll('button, input, a[href], [tabindex="0"]'); f = [].slice.call(f).filter(function (x) { return x.offsetParent !== null; }); if (!f.length) return; var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } });
+})();
+</script>
+
+<style>
 /* ═════════ MINTDOSH MESSAGES ═════════ */
 .ib-sec { padding: 28px 0 0; color: var(--m-tx); --ib-bg: #0f1724; --ib-soft: #16202e; --ib-sel: #1b2635; --ib-field: #1b2635; }
 html.light .ib-sec { --ib-bg: #fff; --ib-soft: #f6f7f9; --ib-sel: #f1f2f4; --ib-field: #f4f5f7; }
@@ -3528,6 +3691,30 @@ html.light .ib { box-shadow: 0 1px 2px rgba(21,25,31,.04), 0 12px 32px rgba(60,5
 .ib-sq { width: 40px; height: 40px; padding: 0; margin: 0; line-height: 1; border: 1px solid var(--m-line); border-radius: 10px; background: none; color: var(--m-tx); display: grid; place-items: center; cursor: pointer; transition: background-color .3s ease, color .3s ease; }
 .ib-sq:hover { background: var(--ib-sel); }
 .ib-sq[aria-pressed="true"] { color: #d4a83c; } .ib-sq[aria-pressed="true"] svg { fill: currentColor; }
+/* three-dot menu */
+.ib-mw { position: relative; }
+.ib-menu { position: absolute; z-index: 30; right: 0; top: calc(100% + 8px); min-width: 220px; padding: 8px; border-radius: 12px; background: var(--ib-bg); border: 1px solid var(--m-line); box-shadow: 0 18px 40px rgba(0,0,0,.18); opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .3s ease; }
+.ib-menu.open { opacity: 1; transform: none; }
+.ib-menu button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 12px; margin: 0; border: 0; border-radius: 8px; background: none; color: var(--m-tx); font: 500 14.5px 'Manrope', sans-serif; text-align: left; cursor: pointer; transition: background-color .25s ease; }
+.ib-menu button:hover, .ib-menu button:focus-visible { background: var(--ib-sel); outline: none; }
+.ib-menu .ib-del { color: #d23b3b; }
+html:not(.light) .ib-menu .ib-del { color: #ff6b6b; }
+#ibMore[aria-expanded="true"] { border-color: var(--m-tx); }
+.ib-none[hidden] { display: none; }
+.ib-none { flex: 1; display: grid; place-content: center; gap: 6px; text-align: center; padding: 24px; }
+.ib-none b { font: 700 16px 'Manrope', sans-serif; } .ib-none span { font: 500 13.5px 'Manrope', sans-serif; color: var(--m-dim); }
+.ib.empty .ib-th, .ib.empty .ib-tabs, .ib.empty .ib-msgs, .ib.empty .ib-comp { display: none; }
+.ib.empty .ib-over { visibility: hidden; }
+.ib-confirm { position: fixed; z-index: 410; left: 0; top: 0; right: 0; bottom: 0; display: grid; place-items: center; padding: 20px; background: rgba(6,10,16,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.ib-confirm[hidden] { display: none; }
+.ib-cbox { width: min(400px, 100%); padding: 22px; border-radius: 14px; background: var(--ib-bg); color: var(--m-tx); border: 1px solid var(--m-line); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+.ib-cbox h3 { font: 700 18px 'Manrope', sans-serif; } .ib-cbox p { margin-top: 8px; font: 400 14px/1.55 'Manrope', sans-serif; color: var(--m-mut); }
+.ib-cbtns { margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px; }
+.ib-cbtns button { height: 40px; padding: 0 16px; margin: 0; border: 1px solid var(--m-line); border-radius: 0; background: none; color: var(--m-tx); font: 700 13.5px 'Manrope', sans-serif; cursor: pointer; }
+.ib-cbtns .ib-cyes { background: #d23b3b; border-color: #d23b3b; color: #fff; }
+.ib-toast { position: fixed; z-index: 405; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 18px; border-radius: 999px; background: #15191f; color: #fff; font: 600 13.5px 'Manrope', sans-serif; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+.ib-toast[hidden] { display: none; }
+.ib-toast button { height: 30px; padding: 0 12px; margin: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font: 700 12.5px 'Manrope', sans-serif; cursor: pointer; }
 /* list */
 .ib-list { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--m-line); }
 .ib-lh { display: flex; align-items: center; justify-content: space-between; padding: 20px 18px 10px; }
@@ -3669,6 +3856,7 @@ html.light .ib { box-shadow: 0 1px 2px rgba(21,25,31,.04), 0 12px 32px rgba(60,5
   function list() {
     var q = ($('ibQ').value || '').trim().toLowerCase();
     var rows = C.filter(function (c) {
+      if (filter === 'archived') { if (!c.archived) return false; } else if (c.archived) return false;
       if (filter === 'unread' && !c.unread) return false;
       if (filter === 'starred' && !c.star) return false;
       if (q && (c.j.who + ' ' + c.j.t).toLowerCase().indexOf(q) < 0) return false;
@@ -3706,7 +3894,9 @@ html.light .ib { box-shadow: 0 1px 2px rgba(21,25,31,.04), 0 12px 32px rgba(60,5
     $('ibOSend').textContent = cur.offered ? 'Send another offer' : 'Send offer';
   }
   function open(c, keepView) {
+    ib.classList.remove('empty'); $('ibNone').hidden = true;
     cur = c; c.unread = false;
+    $('ibArchLbl').textContent = c.archived ? 'Move to inbox' : 'Move to archive';
     $('ibAv').outerHTML = av(c, ' ib-avl on').replace('<span class="ib-av', '<span id="ibAv" class="ib-av');
     $('ibName').textContent = c.j.who; $('ibLocal').textContent = clock(Date.now()) + ' (local time)';
     $('ibStar').setAttribute('aria-pressed', c.star ? 'true' : 'false');
@@ -3748,6 +3938,44 @@ html.light .ib { box-shadow: 0 1px 2px rgba(21,25,31,.04), 0 12px 32px rgba(60,5
     if (innerWidth <= 1180) ib.classList.remove('show-over');
   });
   $('ibMsgs').addEventListener('click', function (e) { var b = e.target.closest('[data-withdraw]'); if (!b) return; cur.msgs.forEach(function (m) { if (String(m.at) === b.dataset.withdraw) m.withdrawn = true; }); thread(); });
+  /* three-dot menu: mark as unread, archive, delete */
+  var menu = $('ibMenu'), more = $('ibMore');
+  function menuOpen() { menu.hidden = false; more.setAttribute('aria-expanded', 'true'); requestAnimationFrame(function () { menu.classList.add('open'); menu.querySelector('button').focus(); }); }
+  function menuClose(back) { if (menu.hidden) return; menu.classList.remove('open'); more.setAttribute('aria-expanded', 'false'); setTimeout(function () { menu.hidden = true; }, 250); if (back) more.focus(); }
+  more.addEventListener('click', function (e) { e.stopPropagation(); menu.hidden ? menuOpen() : menuClose(true); });
+  document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menuClose(); });
+  menu.addEventListener('keydown', function (e) {
+    var items = [].slice.call(menu.querySelectorAll('button')), i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    if (e.key === 'Escape') menuClose(true);
+  });
+  var toastT = null, undo = null;
+  function toast(t, fn) { $('ibTT').textContent = t; undo = fn || null; $('ibUndo').hidden = !fn; $('ibToast').hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { $('ibToast').hidden = true; undo = null; }, 5000); }
+  $('ibUndo').addEventListener('click', function () { if (undo) undo(); $('ibToast').hidden = true; undo = null; });
+  function visible() { return C.filter(function (c) { return filter === 'archived' ? c.archived : !c.archived; }); }
+  function openNext(prev) {
+    var v = visible(); if (!v.length) { cur = null; list(); ib.classList.add('empty'); $('ibNone').hidden = false; ib.classList.remove('show-over'); if (innerWidth <= 760) ib.dataset.view = 'list'; return; }
+    var i = Math.min(prev, v.length - 1); open(v[i], true); if (innerWidth <= 760) ib.dataset.view = 'list';
+  }
+  menu.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]'); if (!b || !cur) return; var c = cur, act = b.dataset.act; menuClose();
+    if (act === 'unread') { c.unread = true; list(); toast('Marked as unread'); if (innerWidth <= 760) ib.dataset.view = 'list'; }
+    if (act === 'archive') {
+      var idx = visible().indexOf(c); c.archived = !c.archived;
+      toast(c.archived ? 'Chat moved to archive' : 'Chat moved to inbox', function () { c.archived = !c.archived; list(); open(c, true); });
+      openNext(Math.max(0, idx));
+    }
+    if (act === 'delete') { $('ibCD').textContent = 'Your chat with ' + c.j.who + ' about “' + c.j.t + '” will be removed for you. This can’t be undone.'; $('ibConfirm').hidden = false; $('ibCNo').focus(); }
+  });
+  function confirmClose() { $('ibConfirm').hidden = true; more.focus(); }
+  $('ibCNo').addEventListener('click', confirmClose);
+  $('ibConfirm').addEventListener('click', function (e) { if (e.target === this) confirmClose(); });
+  $('ibConfirm').addEventListener('keydown', function (e) { if (e.key === 'Escape') confirmClose(); if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === $('ibCNo') ? $('ibCYes') : $('ibCNo')).focus(); } });
+  $('ibCYes').addEventListener('click', function () {
+    var c = cur, idx = visible().indexOf(c); $('ibConfirm').hidden = true;
+    C = C.filter(function (x) { return x !== c; }); toast('Chat deleted'); openNext(Math.max(0, idx));
+  });
   setInterval(function () { if (cur) $('ibLocal').textContent = clock(Date.now()) + ' (local time)'; list(); }, 60000);
   /* start on the job that was clicked, or the newest one */
   var start = C.filter(function (c) { return c.j.id === want; })[0] || C[0];
