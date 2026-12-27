@@ -3925,11 +3925,11 @@ html:not(.light) .ib-send:disabled { background: rgba(212,168,60,.16); color: #6
 .ib-m:hover .ib-mm, .ib-mm[aria-expanded="true"], .ib-mm:focus-visible { opacity: 1; }
 .ib-mm:hover, .ib-mm[aria-expanded="true"] { background: var(--ib-sel); color: var(--m-tx); }
 @media (hover: none) { .ib-mm { opacity: .7; } }
-.ib-mmenu { position: absolute; right: 0; top: calc(100% + 4px); left: auto; min-width: 0; width: 200px; padding: 6px; border-radius: 10px; }
-.ib-mmenu button { gap: 10px; padding: 8px 10px; font-size: 13.5px; } .ib-mmenu button svg { width: 16px; height: 16px; }
+.ib-mmenu { position: absolute; right: 0; top: calc(100% + 3px); left: auto; min-width: 0; width: 140px; padding: 4px; border-radius: 8px; }   /* 30% smaller */
+.ib-mmenu button { gap: 7px; padding: 6px 7px; border-radius: 6px; font-size: 12px; } .ib-mmenu button svg { width: 13px; height: 13px; }
 .ib-mh { position: relative; }
 .ib-menu button:disabled { opacity: .4; cursor: default; background: none; }
-.ib-mmn { margin: 4px 2px 0; padding: 7px 8px 2px; border-top: 1px solid var(--m-line); font: 500 11px/1.4 'Manrope', sans-serif; color: var(--m-dim); }
+.ib-mmn { margin: 3px 2px 0; padding: 5px 6px 2px; border-top: 1px solid var(--m-line); font: 500 10px/1.35 'Manrope', sans-serif; color: var(--m-dim); }
 .ib-sv { display: inline-flex; color: #d4a83c; } .ib-sv svg { width: 13px; height: 13px; fill: currentColor; }
 .ib-seen { display: flex; align-items: center; gap: 4px; margin-top: 4px; font: 600 11px 'Manrope', sans-serif; color: var(--m-dim); }
 .ib-seen.on { color: var(--m-ver); } .ib-seen svg { width: 14px; height: 14px; }
@@ -4232,7 +4232,7 @@ html:not(.light) .ib-seg button[aria-selected="true"] { background: #2a3749; }
     if (mine) h += '<button type="button" role="menuitem" data-mact="edit"' + (ok ? '' : ' disabled') + '>' + PEN + '<span>Edit</span></button><button type="button" role="menuitem" class="ib-del" data-mact="delete"' + (ok ? '' : ' disabled') + '>' + BIN + '<span>Delete</span></button>';
     h += '<button type="button" role="menuitem" data-mact="save">' + BOOK + '<span>' + (m.saved ? 'Unsave' : 'Save') + '</span></button>';
     if (!mine) h += '<button type="button" role="menuitem" class="ib-del" data-mact="report">' + FLAG + '<span>Report</span></button>';
-    if (mine) { var left = Math.ceil((EDIT_MS - (Date.now() - m.at)) / 60000); h += '<p class="ib-mmn">' + (m.read ? 'Seen by ' + esc(first) + ', so it can\u2019t be edited or deleted.' : ok ? 'You can edit or delete this for ' + left + ' more minute' + (left === 1 ? '' : 's') + ', until ' + esc(first) + ' reads it.' : 'The 15 minutes to edit or delete have passed.') + '</p>'; }
+    if (mine) { var left = Math.ceil((EDIT_MS - (Date.now() - m.at)) / 60000); h += '<p class="ib-mmn">' + (m.read ? 'Seen, so it can\u2019t be changed.' : ok ? 'Editable for ' + left + ' min, until it\u2019s read.' : 'Edit time has passed.') + '</p>'; }
     lClose(); menuClose();
     mmenu.innerHTML = h; btn.parentNode.appendChild(mmenu); mmenu.hidden = false; btn.setAttribute('aria-expanded', 'true');
     /* always drops below the dots; scroll the chat a little if it would be cut off */
