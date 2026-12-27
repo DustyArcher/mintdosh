@@ -1200,6 +1200,7 @@ html.light .cs-note { color: #5d6470; }
     </aside>
     <div class="sv-main">
       <div class="jb-picks" role="group" aria-label="Quick picks">
+        <button type="button" class="jb-post" id="jbPostBtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Post a job</button>
         <button type="button" class="jb-pick" data-pick="quick"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Quick jobs</button>
         <button type="button" class="jb-pick" data-pick="way">On your way</button>
         <button type="button" class="jb-pick" data-pick="wk">This weekend</button>
@@ -1217,6 +1218,47 @@ html.light .cs-note { color: #5d6470; }
     </div>
   </div>
 </section>
+
+<div class="pj-ov mint" id="pjOv" hidden>
+  <form class="pj" id="pjForm" role="dialog" aria-modal="true" aria-labelledby="pjH" novalidate>
+    <div class="pj-hd"><div><span class="jb-eye">Post a job</span><h2 id="pjH">What do you need done?</h2></div><button type="button" class="pj-x" id="pjX" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="pj-me"><span class="sv-av">DA</span><span>Posting as <b>Dusty Archer</b> <em>ID checked</em></span></div>
+    <div class="pj-body">
+      <label class="pj-lb" for="pjT">Job title</label>
+      <input class="pj-in" id="pjT" maxlength="80" placeholder="For example: Move a couch from Wollongong to Sydney" autocomplete="off">
+      <div class="pj-2">
+        <div><label class="pj-lb" for="pjC">Category</label><div class="sv-sel"><select id="pjC"><option value="">Choose a category</option><option value="Moving">Moving</option><option value="Handyman">Handyman</option><option value="Cleaning">Cleaning</option><option value="Gardening">Gardening</option><option value="Construction">Construction</option><option value="Tech">Tech</option><option value="Education">Education</option><option value="Music">Music</option><option value="Mentoring">Mentoring</option><option value="Accounting">Accounting</option><option value="Languages">Languages</option><option value="Fitness">Fitness</option><option value="Grooming">Grooming</option><option value="Care">Care</option></select></div></div>
+        <div><label class="pj-lb" for="pjH2">How long will it take?</label><div class="sv-sel"><select id="pjH2"><option value="1">About 1 hour</option><option value="2">About 2 hours</option><option value="4">Half a day</option><option value="8">A day or more</option></select></div></div>
+      </div>
+      <label class="pj-lb" for="pjD">Details</label>
+      <textarea class="pj-in pj-ta" id="pjD" maxlength="400" rows="3" placeholder="Size, weight, stairs or access, and anything else the helper should know."></textarea>
+      <span class="pj-lb">Where</span>
+      <div class="pj-seg" role="radiogroup" aria-label="Where">
+        <label><input type="radio" name="pjW" value="one" checked><span>One place</span></label>
+        <label><input type="radio" name="pjW" value="route"><span>Pick-up and drop-off</span></label>
+        <label><input type="radio" name="pjW" value="online"><span>Online</span></label>
+      </div>
+      <div class="pj-where" data-w="one"><input class="pj-in" id="pjS" placeholder="Suburb or town" autocomplete="off" aria-label="Suburb or town"></div>
+      <div class="pj-where pj-3" data-w="route" hidden><input class="pj-in" id="pjF" placeholder="Pick up from" autocomplete="off" aria-label="Pick up from"><input class="pj-in" id="pjTo" placeholder="Drop off at" autocomplete="off" aria-label="Drop off at"><input class="pj-in" id="pjK" type="number" min="1" max="2000" inputmode="numeric" placeholder="km" aria-label="Distance in km (optional)"></div>
+      <div class="pj-2">
+        <div><label class="pj-lb" for="pjWhen">When</label><div class="sv-sel"><select id="pjWhen"><option>Today</option><option>Tomorrow</option><option>This weekend</option><option selected>This week</option><option>Flexible</option><option value="date">Pick a date</option></select></div><input class="pj-in pj-date" id="pjDate" type="date" hidden aria-label="Date"></div>
+        <div><label class="pj-lb" for="pjV">Vehicle needed</label><div class="sv-sel"><select id="pjV"><option value="None">No vehicle needed</option><option value="Car">Car</option><option value="Ute or van">Ute or van</option><option value="Ute or trailer">Ute or trailer</option></select></div></div>
+      </div>
+      <span class="pj-lb">Budget</span>
+      <div class="pj-bud">
+        <div class="pj-seg pj-seg-s" role="radiogroup" aria-label="Budget type"><label><input type="radio" name="pjB" value="fixed" checked><span>Fixed price</span></label><label><input type="radio" name="pjB" value="hr"><span>Per hour</span></label></div>
+        <span class="pj-amt"><b>$</b><input id="pjA" type="number" min="5" max="10000" step="5" inputmode="numeric" placeholder="50" aria-label="Budget in dollars"></span>
+      </div>
+      <p class="pj-help">You only pay when you accept an offer: the job price, plus a 5% service fee and GST.</p>
+      <span class="pj-lb">Photo <small>(optional)</small></span>
+      <label class="pj-ph" id="pjPh"><input type="file" id="pjP" accept="image/*" hidden><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><span id="pjPhT">Add a photo, up to 10 MB</span><img id="pjPhI" alt="" hidden></label>
+      <label class="pj-ok"><input type="checkbox" id="pjOk"><span>I agree to the <a href="legal.html#legal-terms" target="_blank" rel="noopener">Terms of Use</a> and <a href="legal.html#legal-community-standards" target="_blank" rel="noopener">Community Standards</a>.</span></label>
+      <p class="pj-err" id="pjErr" role="alert" hidden></p>
+    </div>
+    <div class="pj-ft"><button type="button" class="pj-cancel" id="pjCancel">Cancel</button><button type="submit" class="pj-go">Post job</button></div>
+  </form>
+</div>
+<div class="pj-toast mint" id="pjToast" role="status" hidden></div>
 
 <!-- ═════════ HERO ═════════ -->
 <div hidden>
@@ -3942,11 +3984,14 @@ html.light .sv-row .sv-save { background: #e2e4e8; }
 .jb-where i { display: grid; }
 .jb-where input { flex: 1 1 auto; }
 .jb.sv { padding-top: 56px; }
+.jb .sv-main { min-width: 0; }   /* the quick picks row scrolls inside the page on phones */
+@media (max-width: 900px) { .jb .sv-grid { grid-template-columns: minmax(0, 1fr); } }
 .jb-picks { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
 .jb-pick { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 16px; margin: 0; border: 1px solid var(--m-line); border-radius: 999px; background: var(--m-card); color: var(--m-tx); font: 600 13px 'Manrope', sans-serif; cursor: pointer; transition: background-color .5s ease, color .5s ease, border-color .5s ease; }
 .jb-pick svg { color: #d4a83c; transition: color .5s ease; }
 .jb-pick:hover { border-color: #d4a83c; }
 .jb-pick[aria-pressed="true"] { background: linear-gradient(135deg, #f5c542, #d4a83c); border-color: #d4a83c; color: #1a1206; } .jb-pick[aria-pressed="true"] svg { color: #1a1206; }
+.jb .sv-r1 { flex-wrap: wrap; row-gap: 8px; } .jb-mine, .jb-quick, .jb-ago { white-space: nowrap; }
 .jb-ago { margin-left: auto; font: 500 12px 'Manrope', sans-serif; color: var(--m-dim); }
 .jb-quick { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: rgba(212,168,60,.16); color: #a77d14; font: 700 11px 'Manrope', sans-serif; }
 html:not(.light) .jb-quick { color: #f1cf6b; }
@@ -3968,7 +4013,66 @@ html:not(.light) .jb-quick { color: #f1cf6b; }
 .jb-offers { font: 600 12px 'Manrope', sans-serif; color: var(--m-dim); }
 .sv-price small { display: block; margin-bottom: 2px; text-align: right; font: 600 10.5px 'Manrope', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--m-dim); }
 .jb-note { margin-top: 22px; text-align: center; font: 500 12.5px 'Manrope', sans-serif; color: var(--m-dim); }
+/* Post a job pill and pop-up */
+.jb-post { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 16px; margin: 0 6px 0 0; border: 0; border-radius: 999px; background: #15191f; color: #fff; font: 700 13px 'Manrope', sans-serif; cursor: pointer; transition: background-color .5s ease, color .5s ease; }
+.jb-post:hover { background: linear-gradient(135deg, #f5c542, #d4a83c); color: #1a1206; }
+html:not(.light) .jb-post { background: #fff; color: #15191f; } html:not(.light) .jb-post:hover { background: linear-gradient(135deg, #f5c542, #d4a83c); }
+.pj-ov { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100001; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(8,10,14,.55); opacity: 0; transition: opacity .5s ease; }
+.pj-ov[hidden] { display: none; } .pj-ov.open { opacity: 1; }
+.pj { width: min(620px, 100%); max-height: calc(100vh - 40px); display: flex; flex-direction: column; border-radius: 14px; background: var(--m-card); color: var(--m-tx); border: 1px solid var(--m-line); box-shadow: 0 30px 80px rgba(0,0,0,.35); transform: translateY(14px); transition: transform .6s ease; }
+.pj-ov.open .pj { transform: none; }
+.pj { --sv-field: #1b2635; } html.light .pj { --sv-field: #f1f2f4; }
+.pj-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px 24px 6px; }
+.pj-hd h2 { margin: 6px 0 0; font: 400 30px/1.1 'Cormorant Garamond', serif; color: var(--m-tx); }
+.pj-x { width: 36px; height: 36px; flex: none; padding: 0; margin: 0; border: 1px solid var(--m-line); border-radius: 50%; background: none; color: var(--m-tx); display: grid; place-items: center; cursor: pointer; transition: border-color .4s ease; } .pj-x:hover { border-color: var(--m-tx); }
+.pj-me { display: flex; align-items: center; gap: 10px; margin: 10px 24px 4px; font: 500 13px 'Manrope', sans-serif; color: var(--m-mut); }
+.pj-me .sv-av { width: 30px; height: 30px; font-size: 11px; } .pj-me b { color: var(--m-tx); } .pj-me em { font-style: normal; font-weight: 700; color: var(--m-green); margin-left: 4px; }
+.pj-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 24px 8px; }
+.pj-hd, .pj-me, .pj-ft { flex: none; }
+.pj-lb { display: block; margin: 16px 0 8px; font: 600 13px 'Manrope', sans-serif; color: var(--m-tx); } .pj-lb small { font-weight: 500; color: var(--m-dim); }
+.pj-in { width: 100%; box-sizing: border-box; height: 44px; padding: 0 14px; border: 1px solid transparent; border-radius: 8px; background: var(--sv-field, #1b2635); color: var(--m-tx); font: 500 14px 'Manrope', sans-serif; outline: none; transition: border-color .4s ease; }
+.pj-in:focus { border-color: #d4a83c; } .pj-in.bad { border-color: #e06666; }
+.pj-ta { height: auto; min-height: 84px; padding: 12px 14px; line-height: 1.5; resize: vertical; }
+.pj .sv-sel select { background: var(--sv-field, #1b2635); }
+.pj-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.pj-3 { display: grid; grid-template-columns: 1fr 1fr 86px; gap: 10px; }
+.pj-where { margin-top: 10px; } .pj-where[hidden] { display: none; }
+.pj-date { margin-top: 8px; } .pj-date[hidden] { display: none; }
+.pj-seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.pj-seg label { position: relative; cursor: pointer; } .pj-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.pj-seg span { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--m-line); font: 600 13px 'Manrope', sans-serif; color: var(--m-mut); transition: background-color .4s ease, color .4s ease, border-color .4s ease; }
+.pj-seg input:checked + span { background: linear-gradient(135deg, #f5c542, #d4a83c); border-color: #d4a83c; color: #1a1206; }
+.pj-seg input:focus-visible + span { outline: 2px solid #d4a83c; outline-offset: 2px; }
+.pj-bud { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.pj-amt { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border-radius: 8px; background: var(--sv-field, #1b2635); border: 1px solid transparent; transition: border-color .4s ease; }
+.pj-amt:focus-within { border-color: #d4a83c; } .pj-amt.bad { border-color: #e06666; }
+.pj-amt b { font: 700 15px 'Manrope', sans-serif; color: var(--m-mut); }
+.pj-amt input { width: 90px; height: 40px; border: 0; background: none; color: var(--m-tx); font: 600 15px 'Manrope', sans-serif; font-variant-numeric: lining-nums; outline: none; }
+.pj-help { margin: 8px 0 0; font: 500 12px/1.5 'Manrope', sans-serif; color: var(--m-dim); }
+.pj-ph { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border: 1px dashed var(--m-line); border-radius: 10px; cursor: pointer; font: 500 13px 'Manrope', sans-serif; color: var(--m-mut); transition: border-color .4s ease; }
+.pj-ph:hover { border-color: #d4a83c; } .pj-ph i { display: grid; color: #d4a83c; }
+.pj-ph img { width: 56px; height: 42px; object-fit: cover; border-radius: 6px; margin-left: auto; }
+.pj-ok { display: flex; align-items: flex-start; gap: 10px; margin: 18px 0 4px; font: 500 13px/1.5 'Manrope', sans-serif; color: var(--m-mut); cursor: pointer; }
+.pj-ok input { width: 16px; height: 16px; margin: 2px 0 0; flex: none; accent-color: #d4a83c; } .pj-ok a { color: inherit; text-underline-offset: 3px; }
+.pj-err { margin: 12px 0 0; padding: 10px 12px; border-radius: 8px; background: rgba(224,102,102,.12); color: #e06666; font: 600 12.5px/1.5 'Manrope', sans-serif; } .pj-err[hidden] { display: none; }
+.pj-ft { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 24px 20px; border-top: 1px solid var(--m-line); }
+.pj-cancel { height: 44px; padding: 0 18px; margin: 0; border: 1px solid var(--m-line); border-radius: 999px; background: none; color: var(--m-tx); font: 600 13.5px 'Manrope', sans-serif; cursor: pointer; transition: border-color .4s ease; } .pj-cancel:hover { border-color: var(--m-tx); }
+.pj-go { height: 44px; padding: 0 24px; margin: 0; border: 0; border-radius: 999px; background: linear-gradient(135deg, #f5c542, #d4a83c); color: #1a1206; font: 700 13.5px 'Manrope', sans-serif; cursor: pointer; transition: background .5s ease, color .5s ease; } .pj-go:hover { background: #15191f; color: #fff; }
+.pj-toast { position: fixed; left: 50%; bottom: 28px; z-index: 100002; transform: translate(-50%, 20px); padding: 12px 18px; border-radius: 999px; background: #15191f; color: #fff; font: 600 13.5px 'Manrope', sans-serif; box-shadow: 0 12px 30px rgba(0,0,0,.3); opacity: 0; transition: opacity .5s ease, transform .5s ease; }
+.pj-toast[hidden] { display: none; } .pj-toast.show { opacity: 1; transform: translate(-50%, 0); }
+/* your own job in the list */
+.jb-mine { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px; background: #15191f; color: #fff; font: 700 11px 'Manrope', sans-serif; } html:not(.light) .jb-mine { background: #fff; color: #15191f; }
+.sv-row.mine .sv-mid { border-color: #15191f; } html:not(.light) .sv-row.mine .sv-mid { border-color: rgba(255,255,255,.7); }
+.sv-row.flash .sv-mid { animation: jbFlash 2.4s ease; }
+@keyframes jbFlash { 0%, 40% { box-shadow: 0 0 0 3px rgba(212,168,60,.8); } 100% { box-shadow: 0 0 0 3px rgba(212,168,60,0); } }
+.jb-rm { height: 36px; padding: 0 14px; margin: 0; border: 1px solid var(--m-line); border-radius: 999px; background: var(--m-card); color: var(--m-tx); font: 700 12.5px 'Manrope', sans-serif; cursor: pointer; white-space: nowrap; transition: border-color .4s ease, color .4s ease; }
+.jb-rm:hover, .jb-rm.sure { border-color: #e06666; color: #e06666; }
+.jb-thumb { width: 64px; height: 48px; object-fit: cover; border-radius: 8px; float: right; margin: 0 0 6px 12px; }
 @media (max-width: 640px) {
+  .pj-ov { padding: 0; align-items: flex-end; }
+  .pj { width: 100%; max-height: 92vh; border-radius: 16px 16px 0 0; transform: translateY(40px); }
+  .pj-2 { grid-template-columns: 1fr; } .pj-3 { grid-template-columns: 1fr 1fr; } .pj-3 #pjK { grid-column: span 2; }
+  .pj-hd h2 { font-size: 26px; }
   .jb .sv-row { grid-template-columns: 1fr; }
   .jb .sv-price small { text-align: left; }
   .jb-head { padding-top: 30px; }
@@ -3983,6 +4087,12 @@ html:not(.light) .jb-quick { color: #f1cf6b; }
 /* ═════════ JOBS: filter, quick picks, sort, pages ═════════ */
 (function () {
   var DATA = [{"id": "q1", "t": "Move a couch from Wollongong to Sydney", "d": "3-seater couch, light enough for two. Ute or van needed.", "ind": "Moving", "place": "Wollongong to Surry Hills", "when": "This Saturday", "budget": "$50 fixed", "amt": 50, "offers": 1, "ago": "40m ago", "mins": 40, "who": "Mia T.", "ini": "MT", "role": "Renter", "hrs": 2, "quick": true, "veh": "Ute or van", "set": "In person", "reg": "Wollongong & Illawarra", "route": ["Wollongong", "Surry Hills", 85], "wk": true, "on": false}, {"id": "q2", "t": "Pick up a bookshelf from IKEA Tempe", "d": "Flat-packed, about 2 m long. Drop to Marrickville, 4 km away.", "ind": "Moving", "place": "Tempe to Marrickville", "when": "Tomorrow", "budget": "$35 fixed", "amt": 35, "offers": 2, "ago": "1h ago", "mins": 60, "who": "Ben H.", "ini": "BH", "role": "Homeowner", "hrs": 1, "quick": true, "veh": "Car or ute", "set": "In person", "reg": "Sydney", "route": ["IKEA Tempe", "Marrickville", 4], "wk": false, "on": false}, {"id": "q3", "t": "Assemble a flat-pack wardrobe", "d": "Two-door wardrobe, all parts here. Bring your own drill.", "ind": "Handyman", "place": "Chatswood", "when": "This week", "budget": "$80 fixed", "amt": 80, "offers": 3, "ago": "3h ago", "mins": 180, "who": "Olivia N.", "ini": "ON", "role": "Renter", "hrs": 3, "quick": false, "veh": "None", "set": "In person", "reg": "Sydney", "route": null, "wk": false, "on": false}, {"id": "q4", "t": "Mow and edge a small lawn", "d": "Front and back, mower and edger here.", "ind": "Gardening", "place": "Kellyville", "when": "Weekend", "budget": "$45 fixed", "amt": 45, "offers": 2, "ago": "5h ago", "mins": 300, "who": "Raj P.", "ini": "RP", "role": "Homeowner", "hrs": 1, "quick": true, "veh": "None", "set": "In person", "reg": "Western Sydney", "route": null, "wk": true, "on": false}, {"id": "q5", "t": "Take a load of garden waste to the tip", "d": "About half a ute load of branches. Tip fees paid by me.", "ind": "Moving", "place": "Campbelltown to the local tip", "when": "Weekend", "budget": "$60 + tip fees", "amt": 60, "offers": 1, "ago": "8h ago", "mins": 480, "who": "Liam O.", "ini": "LO", "role": "Homeowner", "hrs": 1.5, "quick": true, "veh": "Ute or trailer", "set": "In person", "reg": "Western Sydney", "route": ["Campbelltown", "Local tip", 12], "wk": true, "on": false}, {"id": "q6", "t": "Hang three pictures and a mirror", "d": "Plaster walls. A drill and wall plugs needed.", "ind": "Handyman", "place": "Parramatta", "when": "Any evening", "budget": "$40 fixed", "amt": 40, "offers": 4, "ago": "1 day ago", "mins": 1440, "who": "Ava M.", "ini": "AM", "role": "Renter", "hrs": 1, "quick": true, "veh": "None", "set": "In person", "reg": "Western Sydney", "route": null, "wk": false, "on": false}, {"id": "q7", "t": "End-of-lease clean, 1-bedroom unit", "d": "Oven, bathroom, floors and windows inside.", "ind": "Cleaning", "place": "Bondi", "when": "Before 10 Jan", "budget": "$220 fixed", "amt": 220, "offers": 5, "ago": "1 day ago", "mins": 1500, "who": "Chloe B.", "ini": "CB", "role": "Renter", "hrs": 5, "quick": false, "veh": "None", "set": "In person", "reg": "Sydney", "route": null, "wk": false, "on": false}, {"id": "q8", "t": "Carry boxes up to a second-floor unit", "d": "About 20 boxes, no lift. No vehicle needed.", "ind": "Moving", "place": "Ryde", "when": "Sunday", "budget": "$30 / hr", "amt": 60, "offers": 2, "ago": "2 days ago", "mins": 2880, "who": "Noah G.", "ini": "NG", "role": "Renter", "hrs": 2, "quick": true, "veh": "None", "set": "In person", "reg": "Sydney", "route": null, "wk": true, "on": false}, {"id": "q9", "t": "Drop a parcel to Newcastle on your way", "d": "One medium box, about 8 kg. Gosford to Newcastle.", "ind": "Moving", "place": "Gosford to Newcastle", "when": "This week", "budget": "$40 fixed", "amt": 40, "offers": 1, "ago": "2 days ago", "mins": 3000, "who": "Zoe W.", "ini": "ZW", "role": "Small business", "hrs": 1.5, "quick": true, "veh": "Car", "set": "In person", "reg": "Central Coast & Newcastle", "route": ["Gosford", "Newcastle", 75], "wk": false, "on": false}, {"id": "j1", "t": "Piano teacher for my 9-year-old", "d": "Beginner, keen to learn. Looking for a patient teacher.", "ind": "Music", "place": "Parramatta", "when": "Saturdays", "budget": "$40–50 / hr", "amt": 45, "offers": 3, "ago": "2h ago", "mins": 120, "who": "Priya S.", "ini": "PS", "role": "Parent", "hrs": 1, "quick": false, "veh": "None", "set": "In person", "reg": "Western Sydney", "route": null, "wk": true, "on": true}, {"id": "j2", "t": "Fix my small business website", "d": "Contact form is broken and the menu is hard to use on phones.", "ind": "Tech", "place": "Online", "when": "This week", "budget": "$300 fixed", "amt": 300, "offers": 5, "ago": "5h ago", "mins": 300, "who": "Tom W.", "ini": "TW", "role": "Café owner", "hrs": 8, "quick": false, "veh": "None", "set": "Online", "reg": "Online", "route": null, "wk": false, "on": false}, {"id": "j3", "t": "HSC maths help before trials", "d": "Year 12, Advanced maths. Two nights a week until October.", "ind": "Education", "place": "Online", "when": "Weeknights", "budget": "$50 / hr", "amt": 50, "offers": 4, "ago": "1 day ago", "mins": 1440, "who": "Grace L.", "ini": "GL", "role": "Parent", "hrs": 1, "quick": false, "veh": "None", "set": "Online", "reg": "Online", "route": null, "wk": false, "on": true}, {"id": "j4", "t": "Tax return for a first-year apprentice", "d": "One employer, some tools and travel to claim.", "ind": "Accounting", "place": "Online", "when": "Before 31 Oct", "budget": "Quote", "amt": null, "offers": 2, "ago": "1 day ago", "mins": 1500, "who": "Jake M.", "ini": "JM", "role": "Apprentice", "hrs": 2, "quick": false, "veh": "None", "set": "Online", "reg": "Online", "route": null, "wk": false, "on": false}, {"id": "j5", "t": "Build a small garden deck", "d": "About 3 × 4 metres. Licensed builder please.", "ind": "Construction", "place": "Penrith", "when": "Next month", "budget": "Quote", "amt": null, "offers": 1, "ago": "2 days ago", "mins": 2880, "who": "Sophie K.", "ini": "SK", "role": "Homeowner", "hrs": 24, "quick": false, "veh": "None", "set": "In person", "reg": "Western Sydney", "route": null, "wk": false, "on": false}, {"id": "j6", "t": "Haircut and style for a school formal", "d": "Mid-length hair, something neat and simple.", "ind": "Grooming", "place": "Blacktown", "when": "14 Mar", "budget": "$60", "amt": 60, "offers": 2, "ago": "3 days ago", "mins": 4320, "who": "Emma R.", "ini": "ER", "role": "Parent", "hrs": 1, "quick": true, "veh": "None", "set": "In person", "reg": "Western Sydney", "route": null, "wk": false, "on": false}, {"id": "j7", "t": "Mock interview for my first job", "d": "Retail interview next week. Want to practise answers.", "ind": "Mentoring", "place": "Online", "when": "Any evening", "budget": "$70 / hr", "amt": 70, "offers": 3, "ago": "3 days ago", "mins": 4400, "who": "Daniel P.", "ini": "DP", "role": "Job seeker", "hrs": 1, "quick": true, "veh": "None", "set": "Online", "reg": "Online", "route": null, "wk": false, "on": false}], IND = {"Music": {"a": "#f6b8cb", "b": "#c2185b", "ic": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z\"/></svg>"}, "Education": {"a": "#f3d77a", "b": "#b07c00", "ic": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7\"/></svg>"}, "Tech": {"a": "#7fd6ad", "b": "#17805a", "ic": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14\"/></svg>"}, "Mentoring": {"a": "#a9bdf2", "b": "#2f4f9e", "ic": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z\"/></svg>"}, "Construction": {"a": "#f0b897", "b": "#a24a1c", "ic": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6\"/></svg>"}, "Accounting": {"a": "#b9d6a6", "b": "#3d6b2f", "ic": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3h12v18H6zM9 7h6M9 11h.01M12 11h.01M15 11h.01M9 14.5h.01M12 14.5h.01M15 14.5h.01\"/></svg>"}, "Grooming": {"a": "#d9c2f0", "b": "#6b3fa0", "ic": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3c-1.5 2-2 4-2 6s1 3 2 3 2-1 2-3-.5-4-2-6zM17 12v9\"/></svg>"}, "Legal": {"a": "#c9b8e8", "b": "#5b3a8c", "ic": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14\"/></svg>"}, "Languages": {"a": "#9fd9d5", "b": "#1f6f6b", "ic": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14\"/></svg>"}, "Fitness": {"a": "#f3cf96", "b": "#8a5300", "ic": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14\"/></svg>"}, "Health": {"a": "#a9cdf0", "b": "#1f5fa8", "ic": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3h6v6h6v6h-6v6H9v-6H3V9h6z\"/></svg>"}, "Care": {"a": "#f5c4b8", "b": "#b0473a", "ic": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"/></svg>"}, "Moving": {"a": "#f7d9a8", "b": "#9a5b00", "ic": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 7h11v9H2zM13 10h4l3 3v3h-7zM6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z\"/></svg>"}, "Handyman": {"a": "#c9d3df", "b": "#3f5368", "ic": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.5 5.5a4 4 0 0 0-5.3 5.3L3 17l3 3 6.2-6.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.3-.7-.7-2.3z\"/></svg>"}, "Cleaning": {"a": "#bfe6f2", "b": "#1a6f8a", "ic": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3h6l-1 5h-4zM7 8h10l1 13H6zM10 12v5M14 12v5\"/></svg>"}, "Gardening": {"a": "#cfe8b8", "b": "#3f7a1f", "ic": "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21V11M12 11c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2.5-5.5-6-5.5 0 3.5 2.5 5.5 6 5.5z\"/></svg>"}}, PER = 8;
+  /* jobs you post are kept in this browser for the preview (the server will store them for everyone) */
+  var MINE_KEY = 'mintdosh-my-jobs', mine = [];
+  try { mine = JSON.parse(localStorage.getItem(MINE_KEY) || '[]') || []; } catch (e) { mine = []; }
+  function saveMine() { try { localStorage.setItem(MINE_KEY, JSON.stringify(mine)); } catch (e) {} }
+  function agoOf(m) { return m < 1 ? 'Just now' : m < 60 ? m + 'm ago' : m < 1440 ? Math.round(m / 60) + 'h ago' : (Math.round(m / 1440) === 1 ? '1 day ago' : Math.round(m / 1440) + ' days ago'); }
+  function allJobs() { return mine.map(function (j) { j.mins = Math.max(0, Math.round((Date.now() - j.at) / 60000)); j.ago = agoOf(j.mins); return j; }).concat(DATA); }
   var $ = function (id) { return document.getElementById(id); };
   var kw = $('jbKw'), wh = $('jbWhere'), sort = $('svSort'), side = $('svSide'), page = 1, picks = {};
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -4007,7 +4117,7 @@ html:not(.light) .jb-quick { color: #f1cf6b; }
     var q = kw.value.trim().toLowerCase(), w = wh.value.trim().toLowerCase();
     var cat = $('jbCat').value, size = $('jbSize').value, reg = $('jbReg').value, veh = $('jbVeh').value, st = $('jbSet').value, post = +$('jbPost').value || 0;
     var mn = parseFloat($('svMin').value), mx = parseFloat($('svMax').value), budOn = (!isNaN(mn) && mn > 0) || (!isNaN(mx) && mx < 500);
-    var out = DATA.filter(function (j) {
+    var out = allJobs().filter(function (j) {
       if (q && (j.t + ' ' + j.d + ' ' + j.ind).toLowerCase().indexOf(q) < 0) return false;
       if (w && (j.place + ' ' + j.reg + (j.route ? ' ' + j.route[0] + ' ' + j.route[1] : '')).toLowerCase().indexOf(w) < 0) return false;
       if (cat && j.ind !== cat) return false;
@@ -4036,17 +4146,19 @@ html:not(.light) .jb-quick { color: #f1cf6b; }
   function card(j, k) {
     var c = IND[j.ind] || { a: '#e6e8ec', b: '#5b6575', ic: '' };
     var url = 'messages.html?job=' + encodeURIComponent(j.id);
-    var where = j.route ? '<div class="jb-route" aria-label="From ' + esc(j.route[0]) + ' to ' + esc(j.route[1]) + '"><span>' + esc(j.route[0]) + '</span><span class="ln" aria-hidden="true"></span><span>' + esc(j.route[1]) + '</span><small>' + j.route[2] + ' km</small></div>' : '';
+    var where = j.route ? '<div class="jb-route" aria-label="From ' + esc(j.route[0]) + ' to ' + esc(j.route[1]) + '"><span>' + esc(j.route[0]) + '</span><span class="ln" aria-hidden="true"></span><span>' + esc(j.route[1]) + '</span>' + (j.route[2] ? '<small>' + j.route[2] + ' km</small>' : '') + '</div>' : '';
     var veh = j.veh !== 'None' ? '<span><span class="ic">' + IC_CAR + '</span>' + esc(j.veh) + '</span>' : '';
     var place = j.route ? '' : '<span><span class="ic">' + IC_PIN + '</span>' + esc(j.place) + '</span>';
-    return '<article class="sv-row' + (j.quick && j.route ? ' ft' : '') + '" style="animation-delay:' + (k * 60) + 'ms"><div class="sv-mid">' +
+    var btns = j.mine ? '<button type="button" class="jb-rm" data-rm="' + esc(j.id) + '">Remove</button>' : '<a class="sv-send sv-contact" href="' + url + '">' + send + '<span>Make an offer</span></a><button type="button" class="sv-save" aria-pressed="false" aria-label="Save ' + esc(j.t) + '">' + IC_PLUS + '</button>';
+    var offers = j.mine && !j.offers ? 'No offers yet' : j.offers + (j.offers === 1 ? ' offer so far' : ' offers so far');
+    return '<article class="sv-row' + (j.mine ? ' mine' : j.quick && j.route ? ' ft' : '') + '" data-id="' + esc(j.id) + '" style="animation-delay:' + (k * 60) + 'ms"><div class="sv-mid">' +
       '<div class="sv-r1"><span class="sv-cat jb-cat"><i style="background:' + c.a + ';color:' + c.b + '">' + c.ic + '</i>' + esc(j.ind) + '</span>' +
-      (j.quick ? '<span class="jb-quick">' + BOLT + 'Quick job</span>' : '') + '<span class="jb-ago">' + esc(j.ago) + '</span></div>' +
-      '<h3 class="jb-t">' + esc(j.t) + '</h3><p class="jb-d">' + esc(j.d) + '</p>' + where +
+      (j.mine ? '<span class="jb-mine">Your job</span>' : '') + (j.quick ? '<span class="jb-quick">' + BOLT + 'Quick job</span>' : '') + '<span class="jb-ago">' + esc(j.ago) + '</span></div>' +
+      (j.photo ? '<img class="jb-thumb" alt="" src="' + j.photo + '">' : '') + '<h3 class="jb-t">' + esc(j.t) + '</h3><p class="jb-d">' + esc(j.d) + '</p>' + where +
       '<div class="sv-meta"><span class="jb-by"><span class="sv-av">' + esc(j.ini) + '</span>' + esc(j.who) + ' <em>' + TICK + ' ID checked</em></span>' + place +
       '<span><span class="ic">' + IC_CAL + '</span>' + esc(j.when) + '</span><span><span class="ic">' + IC_CLOCK + '</span>' + hrs(j.hrs) + '</span>' + veh + '</div></div>' +
-      '<div class="sv-end"><div class="sv-btns"><a class="sv-send sv-contact" href="' + url + '">' + send + '<span>Make an offer</span></a><button type="button" class="sv-save" aria-pressed="false" aria-label="Save ' + esc(j.t) + '">' + IC_PLUS + '</button></div>' +
-      '<div><div class="jb-offers">' + j.offers + (j.offers === 1 ? ' offer so far' : ' offers so far') + '</div><div class="sv-price"><small>Budget</small>' + esc(j.budget) + '</div></div></div></article>';
+      '<div class="sv-end"><div class="sv-btns">' + btns + '</div>' +
+      '<div><div class="jb-offers">' + offers + '</div><div class="sv-price"><small>Budget</small>' + esc(j.budget) + '</div></div></div></article>';
   }
   function render(keepPage) {
     var all = list(), pages = Math.max(1, Math.ceil(all.length / PER));
@@ -4093,8 +4205,81 @@ html:not(.light) .jb-quick { color: #f1cf6b; }
   $('svApply').addEventListener('click', function () { render(); side.classList.remove('open'); $('svFtog').setAttribute('aria-expanded', 'false'); });
   $('svCards').addEventListener('click', function (e) {
     var sv = e.target.closest('.sv-save'); if (sv) sv.setAttribute('aria-pressed', sv.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    var rm = e.target.closest('.jb-rm');
+    if (rm) {   /* remove your own job: tap once, then again to confirm */
+      if (!rm.classList.contains('sure')) { rm.classList.add('sure'); rm.textContent = 'Tap again to remove'; setTimeout(function () { if (rm.isConnected) { rm.classList.remove('sure'); rm.textContent = 'Remove'; } }, 3500); return; }
+      mine = mine.filter(function (j) { return j.id !== rm.dataset.rm; }); saveMine(); render(true); toast('Your job has been removed.');
+    }
+  });
+
+  /* ═════════ POST A JOB: members only; the job shows at the top of the list straight away ═════════ */
+  var ov = $('pjOv'), fm = $('pjForm'), err = $('pjErr'), photo = null, lastFocus = null;
+  function member() { try { return sessionStorage.getItem('dosh-member') === '1' || localStorage.getItem('dosh-member') === '1'; } catch (e) { return false; } }
+  function toast(t) { var el = $('pjToast'); el.textContent = t; el.hidden = false; requestAnimationFrame(function () { el.classList.add('show'); });
+    clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('show'); setTimeout(function () { el.hidden = true; }, 500); }, 3600); }
+  function openPost() {
+    if (!member() && window.openLogin) {   /* log in first, then the form opens */
+      window.openLogin(); window.__afterAuth = function () { try { sessionStorage.setItem('dosh-member', '1'); } catch (e) {} openPost(); }; return;
+    }
+    lastFocus = document.activeElement; ov.hidden = false; document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function () { ov.classList.add('open'); }); setTimeout(function () { $('pjT').focus(); }, 300);
+  }
+  function closePost() { ov.classList.remove('open'); document.body.style.overflow = ''; setTimeout(function () { ov.hidden = true; }, 500); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  $('jbPostBtn').addEventListener('click', openPost);
+  $('pjX').addEventListener('click', closePost); $('pjCancel').addEventListener('click', closePost);
+  ov.addEventListener('click', function (e) { if (e.target === ov) closePost(); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) closePost(); });
+  if (qs.get('post') === '1') setTimeout(openPost, 400);
+  fm.addEventListener('input', function (e) { var t = e.target; t.classList.remove('bad'); if (t.parentNode.classList.contains('pj-amt')) t.parentNode.classList.remove('bad'); });
+  function wsel() { return (fm.querySelector('input[name=pjW]:checked') || {}).value; }
+  fm.addEventListener('change', function (e) {
+    if (e.target.name === 'pjW') fm.querySelectorAll('.pj-where').forEach(function (d) { d.hidden = d.dataset.w !== wsel(); });
+    if (e.target.id === 'pjWhen') $('pjDate').hidden = e.target.value !== 'date';
+  });
+  /* photo: images up to 10 MB, made small for the preview */
+  $('pjP').addEventListener('change', function () {
+    var f = this.files && this.files[0]; err.hidden = true; if (!f) return;
+    if (!/^image\//.test(f.type) || f.size > 10 * 1024 * 1024) { err.textContent = 'Please choose a photo (JPG, PNG or similar) up to 10 MB.'; err.hidden = false; this.value = ''; return; }
+    var rd = new FileReader(); rd.onload = function () { var im = new Image(); im.onload = function () {
+      var w = Math.min(480, im.width), h = Math.round(im.height * w / im.width), cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(im, 0, 0, w, h); photo = cv.toDataURL('image/jpeg', .8);
+      $('pjPhI').src = photo; $('pjPhI').hidden = false; $('pjPhT').textContent = f.name; }; im.src = rd.result; }; rd.readAsDataURL(f);
+  });
+  var CONTACT = /(\+?61|\b0)[2-578](?:[ -]?\d){8}\b|[^\s@]+@[^\s@]+\.[a-z]{2,}|\b04\d{2}[ -]?\d{3}[ -]?\d{3}\b/i;
+  fm.addEventListener('submit', function (e) {
+    e.preventDefault(); fm.querySelectorAll('.bad').forEach(function (x) { x.classList.remove('bad'); });
+    var bad = [], T = $('pjT'), D = $('pjD'), C = $('pjC'), A = $('pjA'), w = wsel();
+    var t = T.value.trim(), d = D.value.trim(), a = parseFloat(A.value), sub = $('pjS').value.trim(), from = $('pjF').value.trim(), to = $('pjTo').value.trim(), km = parseInt($('pjK').value, 10);
+    if (t.length < 6) bad.push([T, 'a job title']);
+    if (!C.value) bad.push([C, 'a category']);
+    if (d.length < 10) bad.push([D, 'a few details']);
+    if (w === 'one' && !sub) bad.push([$('pjS'), 'the suburb or town']);
+    if (w === 'route' && !from) bad.push([$('pjF'), 'where to pick up from']);
+    if (w === 'route' && !to) bad.push([$('pjTo'), 'where to drop off']);
+    var whenV = $('pjWhen').value, when = whenV;
+    if (whenV === 'date') { var dv = $('pjDate').value; if (!dv) bad.push([$('pjDate'), 'the date']); else { var dt = new Date(dv + 'T12:00'); when = dt.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }); } }
+    if (!(a >= 5 && a <= 10000)) bad.push([A.parentNode, 'a budget between $5 and $10,000']);
+    if (bad.length) { bad.forEach(function (b) { b[0].classList.add('bad'); }); err.textContent = 'Please add ' + bad.map(function (b) { return b[1]; }).join(', ') + '.'; err.hidden = false; if (bad[0][0].focus) bad[0][0].focus(); return; }
+    if (CONTACT.test(t + ' ' + d)) { err.textContent = 'Please keep phone numbers and email addresses out of the job. People can message you on Mintdosh.'; err.hidden = false; D.classList.add('bad'); return; }
+    if (!$('pjOk').checked) { err.textContent = 'Please agree to the Terms of Use and Community Standards.'; err.hidden = false; return; }
+    err.hidden = true;
+    var hrs = +$('pjH2').value, hr = (fm.querySelector('input[name=pjB]:checked') || {}).value === 'hr', online = w === 'online';
+    var job = { id: 'u' + Date.now(), t: t, d: d, ind: C.value, place: online ? 'Online' : w === 'route' ? from + ' to ' + to : sub, when: when,
+      budget: hr ? '$' + a + ' / hr' : '$' + a + ' fixed', amt: hr ? a * hrs : a, offers: 0, at: Date.now(), who: 'Dusty A.', ini: 'DA', role: 'Member',
+      hrs: hrs, quick: hrs <= 2, veh: online ? 'None' : $('pjV').value, set: online ? 'Online' : 'In person', reg: online ? 'Online' : '',
+      route: w === 'route' ? [from, to, km > 0 ? km : null] : null, wk: whenV === 'This weekend', on: false, mine: true, photo: photo };
+    mine.unshift(job); saveMine();
+    /* clear filters so the new job is in view, at the top */
+    kw.value = ''; wh.value = ''; picks = {}; ['jbCat', 'jbSize', 'jbReg', 'jbVeh', 'jbSet', 'jbPost'].forEach(function (id) { $(id).value = ''; });
+    mnI.value = 0; mxI.value = 500; lo.value = 0; hi.value = 500; fill(); sort.value = 'new'; render();
+    fm.reset(); photo = null; $('pjPhI').hidden = true; $('pjPhT').textContent = 'Add a photo, up to 10 MB'; fm.querySelectorAll('.pj-where').forEach(function (x) { x.hidden = x.dataset.w !== 'one'; }); $('pjDate').hidden = true;
+    closePost();
+    var row = document.querySelector('.sv-row[data-id="' + job.id + '"]');
+    if (row) { row.classList.add('flash'); var top = row.getBoundingClientRect().top + scrollY - 140; scrollTo({ top: top, behavior: 'smooth' }); }
+    toast('Your job is live. People can now make offers.');
   });
   render();
+
 })();
 </script>
 </body>
