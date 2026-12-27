@@ -4080,7 +4080,7 @@ a.bp-cover:hover img { transform: scale(1.035); }
 .bp-text h2 { margin: 30px 0 12px; font: 500 22px/1.25 var(--serif); letter-spacing: .1em; text-transform: uppercase; color: #f2f5f9; }
 .bp-text ul { margin: 0 0 18px; padding-left: 20px; } .bp-text li { margin-bottom: 6px; } .bp-text li::marker { color: var(--gold); }
 .bp-text b { color: #eef1f5; font-weight: 600; }
-.bp-text blockquote { margin: 26px 0; padding: 0 0 0 24px; font: 400 22px/1.5 var(--serif); color: #e0b48f; }
+.bp-text blockquote { margin: 28px 0; padding: 0 24px; font: 400 24px/1.45 var(--serif); color: #e0b48f; }
 .bp-text blockquote::before { content: '“'; } .bp-text blockquote::after { content: '”'; }
 .bp-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font: 700 11px 'Manrope', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); text-decoration: none; transition: gap .5s; }
 .bp-more:hover { gap: 14px; }
@@ -4109,6 +4109,8 @@ a.bp-cover:hover img { transform: scale(1.035); }
 
 /* blog cards */
 .bl-cards { padding: 30px 0 70px; }
+.bl-cards.bl-top { padding: 34px 0 0; }   /* post pages: the cards sit above the article */
+.bl-top + .lg { padding-top: 26px; }
 .bl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 22px; } .bl-head h2 { margin: 6px 0 0; font: 300 clamp(30px, 3vw, 40px)/1.1 var(--serif); color: #f2f5f9; }
 .bl-arrows { display: flex; gap: 10px; }
 .bl-arr { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); background: transparent; color: #f2f5f9; cursor: pointer; transition: background .6s ease, color .6s ease, border-color .6s ease, opacity .6s ease; }
