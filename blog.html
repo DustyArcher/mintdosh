@@ -4109,8 +4109,9 @@ a.bp-cover:hover img { transform: scale(1.035); }
 
 /* blog cards */
 .bl-cards { padding: 30px 0 70px; }
-.bl-cards.bl-top { padding: 34px 0 0; }   /* post pages: the cards sit above the article */
-.bl-top + .lg { padding-top: 26px; }
+a.bl-hlink { display: block; color: inherit; text-decoration: none; }
+.bc.on, html.light .bc.on { border-color: #d4a83c; box-shadow: 0 0 0 1px #d4a83c; }   /* the post being read */
+.bp-text p { text-wrap: pretty; }
 .bl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 22px; } .bl-head h2 { margin: 6px 0 0; font: 300 clamp(30px, 3vw, 40px)/1.1 var(--serif); color: #f2f5f9; }
 .bl-arrows { display: flex; gap: 10px; }
 .bl-arr { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); background: transparent; color: #f2f5f9; cursor: pointer; transition: background .6s ease, color .6s ease, border-color .6s ease, opacity .6s ease; }
@@ -4250,7 +4251,10 @@ html.light .bc:hover .bc-go { background: #15191f; }
       if (k < 1) requestAnimationFrame(frame); else { grid.classList.remove('anim'); busy = false; arrows(); } })(t0);
   }));
   grid.addEventListener('scroll', () => { if (!busy) arrows(); }, { passive: true });
-  addEventListener('resize', arrows); arrows();
+  addEventListener('resize', arrows);
+  const onCard = grid.querySelector('.bc.on');
+  if (onCard) { const gr = grid.getBoundingClientRect(), r = onCard.getBoundingClientRect(); if (r.right > gr.right + 2) grid.scrollLeft += r.left - gr.left - 4; }
+  arrows();
   if (!isIndex) return;   // post pages: the search box goes to the blog page
   const p = new URLSearchParams(location.search);
   if (p.get('q') && q) q.value = p.get('q');
@@ -4259,6 +4263,28 @@ html.light .bc:hover .bc-go { background: #15191f; }
     q.addEventListener('input', () => apply('', q.value));
     document.getElementById('blSearch').addEventListener('submit', e => { e.preventDefault(); apply('', q.value); document.getElementById('posts').scrollIntoView({ behavior: 'smooth' }); });
   }
+})();
+
+/* ═════════ BLOG: after a card is clicked, the next post opens at the cards and slides slowly up to the top ═════════ */
+(function () {
+  if (document.body.dataset.blog !== 'post') return;
+  const html = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function slideTop() {
+    const from = scrollY; if (RM || from < 2) { scrollTo(0, 0); return; }
+    const dur = Math.min(2200, 1100 + from / 3), t0 = performance.now(); html.style.scrollBehavior = 'auto';
+    (function f(t) { const k = Math.min(1, (t - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      scrollTo(0, from * (1 - e)); if (k < 1) requestAnimationFrame(f); else html.style.scrollBehavior = ''; })(t0);
+  }
+  document.querySelectorAll('#bcGrid .bc').forEach(a => a.addEventListener('click', e => {
+    if (a.classList.contains('on')) { e.preventDefault(); slideTop(); return; }   // the post you are reading: back to the top
+    try { sessionStorage.setItem('mintdosh-blog-slide', String(Math.round(document.getElementById('posts').getBoundingClientRect().top))); } catch (x) {}
+  }));
+  let off = null; try { off = sessionStorage.getItem('mintdosh-blog-slide'); sessionStorage.removeItem('mintdosh-blog-slide'); } catch (x) {}
+  if (off === null) return;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  html.style.scrollBehavior = 'auto';
+  scrollTo(0, document.getElementById('posts').getBoundingClientRect().top + scrollY - (+off || 0));
+  setTimeout(slideTop, 450);
 })();
 </script>
 </body>
