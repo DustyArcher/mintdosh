@@ -3825,6 +3825,7 @@ html.light .sv { --sv-field:#f1f2f4; --sv-side:#eef0f2; --sv-ft:#fdf1cf; }
 .sv-ck input { width: 16px; height: 16px; margin: 1px 0 0; flex: none; accent-color: var(--m-green); cursor: pointer; }
 .sv-ck:hover, .sv-ck input:checked + span { color: var(--m-tx); }
 .sv-who { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; transition: color .3s ease; } .sv-who:hover { color: var(--m-tx); text-decoration: underline; text-underline-offset: 3px; }
+.sv-who .sv-av { transition: transform .5s ease, box-shadow .5s ease; } .sv-who:hover .sv-av { transform: scale(1.08); box-shadow: 0 0 0 2px rgba(212,168,60,.7); }   /* photo and name open the profile */
 .sv-badges { margin-top: 10px; }
 .sv-hl { font-size: 12.5px !important; font-weight: 700 !important; color: #1f5fa8 !important; } html:not(.light) .sv-hl { color: #a9bdf2 !important; }
 .sv-who-note[hidden] { display: none; }
