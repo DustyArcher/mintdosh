@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Experts — Mintdosh</title>
-<meta name="description" content="Member pools, automated trading bots, ETF combos, markets and property, followed from one dashboard.">
+<meta name="description" content="Find verified teachers, tutors, mentors, trades and health experts, or list your own skills and get paid. Mintdosh is run by Dustyz Pty Ltd.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400..900&family=Unbounded:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Archivo:wdth,wght@62..125,700..800&display=swap" rel="stylesheet">
 <script>
 /* light / dark — same setting as the member dashboard; ?light / ?dark in the address wins */
@@ -1665,7 +1665,7 @@ html.light .cs-note { color: #5d6470; }
       </div>
       <div><h4>Explore</h4><ul>
         <li><a href="services.html">Services</a></li><li><a href="experts.html">Experts</a></li>
-        <li><a href="join.html">List a service</a></li><li><a target="_blank" rel="noopener" href="https://dustyarcher.github.io/dosh-capital/index.html">DoshCapital</a></li></ul></div>
+        <li><a href="join.html">List a service</a></li><li><a href="blog.html">Blog</a></li><li><a target="_blank" rel="noopener" href="https://dustyarcher.github.io/dosh-capital/index.html">DoshCapital</a></li></ul></div>
       <div><h4>Help</h4><ul>
         <li><a target="_blank" rel="noopener" href="https://dustyarcher.github.io/dosh-capital/faq.html">FAQ</a></li><li><a href="index.html#safety">Safety</a></li>
         <li><a href="legal.html#legal-referrals">Referrals</a></li><li><a href="legal.html#legal-contact-requests">Contact</a></li></ul></div>
@@ -2200,7 +2200,7 @@ html:not(.light) .pt-note { color: #6b7079; }
 
       <div class="dv-div"></div>
       <div class="dv-consent"><label class="dv-check"><input type="checkbox" name="consent"><span>I confirm that I am authorised to provide the personal details presented and I consent to my information being checked with the document issuer or official record holder via third party systems for the purpose of confirming my identity.</span></label></div>
-      <p class="dv-disc">Disclaimer: Dosh Capital Investment Ltd. is a software development investment company and does not provide any financial, brokerage or trading advice. Dosh Market Investment allows you to purchase ETFs, Stocks and Assets. Dosh Property Investment you invest in Property Development Projects within Australia.</p>
+      <p class="dv-disc">Disclaimer: Dosh Capital Investment, a business of Dustyz Pty Ltd (ABN 40 656 642 241), is a software development investment company and does not provide any financial, brokerage or trading advice. Dosh Market Investment allows you to purchase ETFs, Stocks and Assets. Dosh Property Investment you invest in Property Development Projects within Australia.</p>
       <label class="dv-check"><input type="checkbox" name="terms"><span>I accept the <a href="https://dustyarcher.github.io/dosh-capital/privacy-legal.html#legal-terms-conditions" target="_blank" rel="noopener">Privacy Policy and Terms &amp; Conditions</a></span></label>
       <div class="dv-captcha">Security check <small>— Developer: place the real reCAPTCHA / Turnstile widget here</small></div>
       <button type="submit" class="dv-go" disabled>Verify &amp; continue</button>
@@ -3216,6 +3216,34 @@ html.light .mh[data-tier="basic"] .mh-btn:hover, html.light .mh[data-tier="basic
   else grow(true);
 })();
 </script>
+<style>
+/* ═════════ Membership cards: white in light mode (dark mode unchanged) ═════════ */
+html.light .mp-card { --mp-card: #fff; color: #15191f; border-color: #e3e6ea; box-shadow: 0 1px 2px rgba(21,25,31,.04), 0 16px 36px -18px rgba(20,24,34,.22); }
+html.light .mp-card::after { opacity: .07; }
+html.light .mp-amt { color: #15191f; }
+html.light .mp-dollar { color: #5c6168; }
+html.light .mp-per, html.light .mp-billed, html.light .mp-basic .mp-billed { color: #6b7079; }
+html.light .mp-div { background: #ebe8e0; }
+html.light .mp-feat { color: #2b3038; }
+html.light .mp-feat.off, html.light .mp-feat.off .mp-ic { color: #aeb2b9 !important; }
+html.light .mp-basic .mp-tier, html.light .mp-basic .mp-ic { color: #6b7385; }
+html.light .mp-bronze .mp-tier, html.light .mp-bronze .mp-ic { color: #a5733a; }
+html.light .mp-silver .mp-tier, html.light .mp-silver .mp-ic { color: #7d8594; }
+html.light .mp-gold .mp-tier, html.light .mp-gold .mp-ic { color: #b38a24; }
+html.light .mp-cta { background: #eef0f4; }
+html.light .mp-basic .mp-cta { background: transparent; color: #6b7385; box-shadow: inset 0 0 0 1px #9aa1b2; }
+html.light .mp-basic .mp-cta:hover { background: #8a92a8; color: #fff; }
+
+/* ═════════ Sample dashboard on phones: just the blue cards (as on Mintdosh) ═════════ */
+@media (max-width: 640px) {
+  #heroWin.window:not(.flipped) { background: none; border: 0; box-shadow: none; padding: 0; }
+  #heroWin .bar, #heroWin .mini-cards, #heroWin .swap { display: none; }
+  #heroWin .win-grid { grid-template-columns: 1fr; }
+  #heroWin .stack { width: min(320px, 100%); margin: 0 auto; }
+  #heroWin .illus { display: block; text-align: center; }
+  #heroWin.flipped { min-height: 800px; }   /* the Investor / VC Partner form still has room */
+}
+</style>
 <style>
 /* member screen: two swipe rows. Latest jobs about 2.7 cards across, Popular services about 2.2 (proportions from Dusty's picture) */
 .mh-svc-h { margin: 34px 0 0 !important; padding-left: 16px !important; text-align: left !important; } .mh-svc-h2 { margin-top: 36px !important; }   /* left headers, more room between the rows */
