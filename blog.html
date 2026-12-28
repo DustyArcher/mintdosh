@@ -20,7 +20,9 @@
 (function () { var l = false; try { l = localStorage.getItem('dosh-theme') === 'light'; } catch (e) {}
   var q = location.search; if (/[?&]light\b/.test(q)) l = true; if (/[?&]dark\b/.test(q)) l = false;
   if (l) document.documentElement.classList.add('light'); })();
+(function () { try { if (sessionStorage.getItem('dosh-member') === '1' || localStorage.getItem('dosh-member') === '1') document.documentElement.classList.add('is-member'); } catch (e) {} })();
 </script>
+<style>@media (max-width: 760px) { html.is-member .nav .nav-theme, html.is-member .nav .nav-ic[data-signup], html.is-member .nav .btn-signup, html.is-member .nav .login { display: none !important; } }</style>
 <style>
 /* ═════════ DESIGN LANGUAGE — same tokens as the member dashboard ═════════ */
 :root {
@@ -3091,7 +3093,7 @@ html.light .mh[data-tier="basic"] .mh-btn:hover, html.light .mh[data-tier="basic
     const tier = (qt || (m.plan.match(/gold|silver|bronze|basic/i) || ['gold'])[0]).toLowerCase();
     hub.dataset.tier = tier; if (qt) document.getElementById('mhSt').textContent = tier.charAt(0).toUpperCase() + tier.slice(1) + ' member · ' + m.pool;
     try { sessionStorage.setItem('dosh-member', '1'); } catch (e) {}
-    const nv = document.querySelector('.nav'); window.scrollTo(0, 0); hub.style.setProperty('--mh-top', (nv ? Math.round(nv.getBoundingClientRect().bottom) : 71) + 'px');
+    document.documentElement.classList.add('is-member'); const nv = document.querySelector('.nav'); window.scrollTo(0, 0); hub.style.setProperty('--mh-top', (nv ? Math.round(nv.getBoundingClientRect().bottom) : 71) + 'px');
     document.documentElement.classList.add('mh-on'); hub.hidden = false; document.body.style.overflow = 'hidden'; requestAnimationFrame(() => hub.classList.add('open'));
     document.getElementById('mhScroll').scrollTop = 0; hub.querySelector('.mh-build').classList.remove('in');
   };
@@ -3174,7 +3176,7 @@ html.light .mp-basic .mp-cta:hover { background: #8a92a8; color: #fff; }
 .mh-svc-h { margin: 34px 0 0 !important; padding-left: 16px !important; text-align: left !important; } .mh-svc-h2 { margin-top: 36px !important; }   /* left headers, more room between the rows */
 .mx-post { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 15px; border-radius: 999px; background: #15191f; color: #fff; font: 700 12.5px 'Manrope', sans-serif; text-decoration: none; white-space: nowrap; transition: background .5s ease, color .5s ease; }
 .mx-post:hover { background: linear-gradient(135deg, #f5c542, #d4a83c); color: #1a1206; }
-@media (max-width: 640px) { #hmJobs .mx-rh { flex-wrap: wrap; row-gap: 14px; } #hmJobs .mx-rh > div:first-child { flex: 1 1 100%; } #hmJobs .mx-rhr { flex: 1 1 100%; justify-content: flex-start; } }
+@media (max-width: 640px) { #hmJobs .mx-rh { flex-wrap: wrap; row-gap: 14px; } #hmJobs .mx-rh > div:first-child { flex: 1 1 100%; } #hmJobs .mx-rhr { flex: 1 1 100%; justify-content: flex-start; } .mx-post { height: 32px; padding: 0 13px; font-size: 12px; } }
 html:not(.light) .mx-post { background: #fff; color: #15191f; } html:not(.light) .mx-post:hover { background: linear-gradient(135deg, #f5c542, #d4a83c); }
 html.mh-on .nav .nav-theme { display: none !important; }   /* member screen: light / dark is in the menu */
 .mh-hrow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-right: 16px; }
