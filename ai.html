@@ -1176,7 +1176,7 @@ html.light .cs-note { color: #5d6470; }
   <div class="ai-start" id="aiStart">
     <span class="mt-face"><img src="assets/ai/minti.jpg" alt="Minti, the Mintdosh AI" width="720" height="720"></span>
     <p class="ai-hello" id="aiHello">Good day</p>
-    <h1 class="ai-h1">Hi, I&rsquo;m Minti. What can I help you with today?</h1>
+    <h1 class="ai-h1">Hi, I&rsquo;m Minti.<br class="mt-br"> What can I help you with today?</h1>
   </div>
   <div class="ai-convo" id="aiConvo" hidden>
     <div class="ai-msgs" id="aiMsgs" aria-live="polite"></div>
@@ -4683,6 +4683,7 @@ html.light .ai-ciadd.on { background: linear-gradient(135deg, #d4a83c, #c8924a);
 }
 /* ═════════ MINTI ═════════ */
 .mt-hero .ai-start { text-align: center; }
+.mt-br { display: none; }   /* phones: 'Hi, I'm Minti.' and the question on their own lines */
 .mt-face { display: block; width: 108px; height: 108px; margin: 0 auto 18px; border-radius: 50%; overflow: hidden; background: #04050a; box-shadow: 0 0 0 2px #d4a83c, 0 0 0 8px rgba(212,168,60,.14), 0 20px 50px -12px rgba(30,60,140,.55); animation: aiDown 1s ease both; }
 .mt-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
 html.ai-on .mt-face { display: none; }
@@ -4729,6 +4730,7 @@ html.light .mt-scard { background: #fff; border-color: #ece8df; color: #15191f; 
 @media (max-width: 900px) { .mt-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mt-svc, .mt-agents { grid-template-columns: 1fr !important; } }
 @media (max-width: 640px) {
   .mt-face { width: 84px; height: 84px; margin-bottom: 12px; }
+  .mt-br { display: inline; }
   .mt-kpi { padding: 16px; } .mt-kpi b { font-size: 34px; }
   .mt-bars div { grid-template-columns: 1fr 40px; gap: 6px 10px; } .mt-bars div i { grid-column: 1 / -1; grid-row: 2; }
   .mt-dface { width: 60px; height: 60px; }
@@ -4753,7 +4755,10 @@ html.light .mt-scard { background: #fff; border-color: #ece8df; color: #15191f; 
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };   /* resets at local midnight */
   const usedToday = () => { try { const d = JSON.parse(localStorage.getItem(KEY) || '{}'); return d.day === today() ? d.n : 0; } catch (e) { return 0; } };
   const useOne = () => { try { localStorage.setItem(KEY, JSON.stringify({ day: today(), n: usedToday() + 1 })); } catch (e) {} };
-  const h = new Date().getHours(); $('aiHello').textContent = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+  /* greeting, with the member's first name once they're logged in (the server supplies the real name) */
+  const firstName = () => { try { return localStorage.getItem('mintdosh-name') || sessionStorage.getItem('mintdosh-name') || 'Dusty'; } catch (e) { return 'Dusty'; } };
+  const hello = () => { const h = new Date().getHours(); $('aiHello').textContent = (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + (member() ? ', ' + firstName() : ''); };
+  hello();
   const left = () => {
     const el = $('aiLeft');
     if (!member()) { el.textContent = 'Free for Basic and Professional members · 5 questions a day on Free'; return; }
@@ -4842,7 +4847,7 @@ html.light .mt-scard { background: #fff; border-color: #ece8df; color: #15191f; 
       busy = false; $('aiSend').disabled = false; scrollTo(a); });
   }
   msgs.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; if (b.dataset.act === 'signup' && window.openSignup) openSignup(); if (b.dataset.act === 'login' && window.openLogin) openLogin();
-    window.__afterAuth = () => { try { sessionStorage.setItem('dosh-member', '1'); } catch (x) {} document.documentElement.classList.add('is-member'); left(); }; });
+    window.__afterAuth = () => { try { sessionStorage.setItem('dosh-member', '1'); } catch (x) {} document.documentElement.classList.add('is-member'); left(); hello(); }; });
 
   /* ── prompt box, helper picker, chips and cards ── */
   const q = $('aiQ'); const fit = () => { q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, 220) + 'px'; };
