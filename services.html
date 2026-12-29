@@ -3916,6 +3916,14 @@ html:not(.light) .sv-go { background: #fff; color: #15191f; } html:not(.light) .
 .sv-rows { display: grid; gap: 22px; }
 .sv-row { display: grid; grid-template-columns: minmax(0, 1fr) 196px; border-radius: 14px; background: var(--sv-side); transition: box-shadow .6s ease; opacity: 0; animation: svIn .8s ease forwards; }
 .sv-row.ft { background: var(--sv-ft); }
+/* services rows: checks (e.g. WWCC) beside the category, rating in the top right corner, rows 20% shorter */
+.sv-svc .sv-mid { padding: 20px 22px 19px; }
+.sv-svc .sv-r1 { flex-wrap: wrap; row-gap: 6px; gap: 10px; }
+.sv-svc .sv-r1 .sv-badges { margin-top: 0; }
+.sv-svc .sv-r1 .sv-rt { margin-left: auto; }
+.sv-svc h3 { margin-top: 10px; }
+.sv-svc .sv-meta { margin-top: 10px; }
+.sv-svc .sv-end { padding: 20px 20px 19px; }
 @keyframes svIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .sv-row { animation: none; opacity: 1; } }
 .sv-mid { min-width: 0; padding: 22px 22px 24px; border-radius: 14px; background: var(--m-card); border: 1px solid var(--m-line); }
@@ -3968,6 +3976,8 @@ html.light .sv-row .sv-save { background: #e2e4e8; }
   .sv-row { grid-template-columns: 1fr; }
   .sv-mid { padding: 18px; } .sv-row h3 { font-size: 18px; }
   .sv-end { flex-direction: row-reverse; align-items: center; padding: 12px 18px; }
+  .sv-svc .sv-mid { padding: 16px 16px 16px; } .sv-svc h3 { margin-top: 8px; } .sv-svc .sv-meta { margin-top: 9px; gap: 6px 14px; } .sv-svc .sv-end { padding: 8px 16px; }
+  .sv-r1h .sv-hl { order: 1; } .sv-r1h .sv-badges { order: 2; flex-basis: 100%; }   /* health rows: the label sits top right, the checks go underneath */
 }
 </style>
 
@@ -4045,10 +4055,10 @@ html.light .sv-row .sv-save { background: #e2e4e8; }
     var rt = s.health ? '<span class="sv-rt sv-hl">Registered health professional</span>' : s.r == null ? '<span class="sv-rt"><i>' + STAR1('none') + '</i>New</span>' : '<span class="sv-rt" aria-label="Rated ' + s.r + ' from ' + s.n + ' reviews"><i>' + STAR1('#d4a83c') + '</i>' + s.r.toFixed(1) + '<sup>' + s.n + '</sup></span>';
     var price = s.h == null ? 'Quote' : '$' + s.h + ' / hr';
     var when = s._when ? '<span class="sv-when">Available ' + mintDates.label(s._when) + '</span>' : '';
-    return '<article class="sv-row' + (s.ft ? ' ft' : '') + '" style="animation-delay:' + (k * 60) + 'ms"><div class="sv-mid">' +
-      '<div class="sv-r1"><span class="sv-cat">' + esc(s.sub) + '</span>' + rt + '</div>' +
+    return '<article class="sv-row sv-svc' + (s.ft ? ' ft' : '') + '" style="animation-delay:' + (k * 60) + 'ms"><div class="sv-mid">' +
+      '<div class="sv-r1' + (s.health ? ' sv-r1h' : '') + '"><span class="sv-cat">' + esc(s.sub) + '</span>' + badges + rt + '</div>' +
       '<h3>' + esc(s.t) + IC_VER + '</h3>' +
-      badges + '<div class="sv-meta"><a class="sv-who" href="profile.html?p=' + encodeURIComponent(s.pk) + '" aria-label="View ' + esc(s.v) + '’s profile"><span class="sv-av">' + av + '</span>' + esc(s.v) + '</a>' +
+      '<div class="sv-meta"><a class="sv-who" href="profile.html?p=' + encodeURIComponent(s.pk) + '" aria-label="View ' + esc(s.v) + '’s profile"><span class="sv-av">' + av + '</span>' + esc(s.v) + '</a>' +
       '<span><span class="ic">' + IC_SET + '</span>' + esc(s.st.join(' or ')) + '</span><span><span class="ic">' + IC_FMT + '</span>' + esc(s.f) + '</span>' + when + '</div></div>' +
       '<div class="sv-end"><div class="sv-btns"><a class="sv-send sv-contact" href="' + esc(s.ck) + '" aria-label="Contact ' + esc(s.v) + '">' + send + '<span>Contact</span></a><button type="button" class="sv-save" aria-pressed="false" aria-label="Save ' + esc(s.t) + '">' + IC_PLUS + '</button></div><div class="sv-price">' + price + '</div></div></article>';
   }
