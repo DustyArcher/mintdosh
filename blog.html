@@ -22,7 +22,7 @@
   if (l) document.documentElement.classList.add('light'); })();
 (function () { try { if (sessionStorage.getItem('dosh-member') === '1' || localStorage.getItem('dosh-member') === '1') document.documentElement.classList.add('is-member'); } catch (e) {} })();
 </script>
-<style>@media (max-width: 760px) { html.is-member .nav .nav-theme, html.is-member .nav .nav-ic[data-signup], html.is-member .nav .btn-signup, html.is-member .nav .login { display: none !important; } }</style>
+<style>@media (max-width: 760px) { .nav .nav-theme { display: none !important; } html.is-member .nav .nav-theme, html.is-member .nav .nav-ic[data-signup], html.is-member .nav .btn-signup, html.is-member .nav .login { display: none !important; } }</style>
 <style>
 /* ═════════ DESIGN LANGUAGE — same tokens as the member dashboard ═════════ */
 :root {
