@@ -9,6 +9,7 @@ The site is static HTML served by GitHub Pages:
 - `experts.html` - experts
 - `messages.html` - messages with clients
 - `ai.html` - Minti, the Mintdosh AI, with Dusti from DoshCapital
+- `ask-dusti.html` - Ask Dusti, the same as on DoshCapital
 - `jobs.html` - all client jobs, with quick local jobs (See all jobs)
 - `blog.html` - the Mintdosh Blog, with one page per post (`blog-*.html`) and cover pictures in `assets/blog/`
 
