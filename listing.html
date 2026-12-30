@@ -3579,7 +3579,7 @@ html:not(.light) .mx-shelf:not(.mx-band) { --mx-vbg: rgba(255,255,255,.085); }  
 /* job cards */
 .mx-job { flex: none; width: calc((100% - 48px) / 4); scroll-snap-align: start; box-sizing: border-box; padding: 0; overflow: hidden; border-radius: 12px; background: #2a3749; border: 1px solid var(--m-line); display: flex; flex-direction: column; min-height: 236px; box-shadow: 0 8px 20px rgba(0,0,0,.28); transition: box-shadow .6s ease; }
 html.light .mx-job { background: #eef0f2; }   /* like the Top experts cards: details on top, a grey strip with the budget and Make an offer */
-.mx-jtop { flex: 1; padding: 18px; border-radius: 0 0 12px 12px; background: var(--mx-card); }
+.mx-jtop { flex: 1 0 auto; padding: 18px; border-radius: 0 0 12px 12px; background: var(--mx-card); }
 .mx-job { align-self: stretch; }   /* all job cards the same height */
 html.light .mx-job { box-shadow: 0 1px 2px rgba(21,25,31,.04), 0 8px 20px rgba(60,50,30,.06); }
 html.light .mx-job:hover { box-shadow: 0 1px 2px rgba(21,25,31,.05), 0 12px 28px rgba(60,50,30,.1); }
@@ -3599,7 +3599,7 @@ html.light .mx-job:hover { box-shadow: 0 1px 2px rgba(21,25,31,.05), 0 12px 28px
 .mx-jb { flex: 1; font: 800 15px 'Manrope', sans-serif; color: var(--m-tx); font-variant-numeric: lining-nums; }
 .mx-jb small { display: block; font: 600 10.5px 'Manrope', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--m-dim); }
 .mx-jo { font: 600 11.5px 'Manrope', sans-serif; color: var(--m-dim); }
-.mx-jgo { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 18px; background: linear-gradient(135deg, #f5c542, #d4a83c); color: #1a1206; font: 700 12.5px 'Manrope', sans-serif; text-decoration: none; white-space: nowrap; transition: transform .5s ease, box-shadow .5s ease; }
+.mx-jgo { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 15px; background: linear-gradient(135deg, #f5c542, #d4a83c); color: #1a1206; font: 700 11.5px 'Manrope', sans-serif; text-decoration: none; white-space: nowrap; transition: transform .5s ease, box-shadow .5s ease; }
 .mx-jgo:hover { transform: scale(1.04); box-shadow: 0 4px 12px rgba(212,168,60,.4); }
 @media (max-width: 1040px) { .mx-sc { width: calc((100% - 48px) / 4); } .mx-vc, .mx-pick .mx-vc { width: calc((100% - 32px) / 3); } .mx-job { width: calc((100% - 32px) / 3); } .mx-pick { grid-template-columns: minmax(0, 1fr); } .mx-tabs { display: flex; overflow-x: auto; scrollbar-width: none; } .mx-tab { width: auto; white-space: nowrap; } }
 @media (max-width: 640px) {
