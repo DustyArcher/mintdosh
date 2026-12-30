@@ -4090,7 +4090,7 @@ html:not(.light) .mc-done { background: #2a9d72 !important; }
   $('coBack').href = back; $('coChange').href = back;
   var av = p.p ? '<img alt="" src="' + p.p + '">' : esc(p.i);
   $('coWho').innerHTML = '<span class="mc-av">' + av + '</span><div><b>' + esc(svc) + '</b><small>with ' + esc(p.n) + ' · ' + esc(p.sk) + '</small></div>';
-  $('coKV').innerHTML = '<div><span>When</span><b>' + esc(q.get('when') || 'To be arranged') + '</b></div><div><span>Where</span><b>' + esc(q.get('where') || p.st) + '</b></div><div><span>Price</span><b>' + (unit === 'hr' ? money(price) + ' / hr × ' + qty + (qty === 1 ? ' hour' : ' hours') : money(price) + ' fixed') + '</b></div><div><span>Status</span><b>Confirmed, waiting for payment</b></div>';
+  $('coKV').innerHTML = '<div><span>When</span><b>' + esc(q.get('when') || 'To be arranged') + '</b></div><div><span>Where</span><b>' + esc(q.get('where') || p.st) + '</b></div><div><span>Price</span><b>' + (unit === 'hr' ? money(price) + ' / hr × ' + qty + (qty === 1 ? ' hour' : ' hours') : money(price) + ' fixed') + '</b></div>' + (q.get('note') ? '<div><span>Notes</span><b>' + esc(q.get('note').slice(0, 500)) + '</b></div>' : '') + '<div><span>Status</span><b>Confirmed, waiting for payment</b></div>';
   $('coItem').innerHTML = '<span class="co-thumb mc-av" style="width:44px;height:44px">' + av + '</span><div><b>' + esc(svc) + '</b><small>' + esc(p.n) + (unit === 'hr' ? ' · ' + qty + (qty === 1 ? ' hour' : ' hours') : ' · fixed price') + '</small></div><span class="co-price">' + money(total) + '</span>';
   /* 5% service fee, then 10% GST on the lot (as on the pricing page; the accountant to confirm GST per expert) */
   var fee = cents(total * .05), gst = cents((total + fee) * .1), grand = cents(total + fee + gst);
