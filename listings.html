@@ -3827,6 +3827,15 @@ html.light .ls-hl { background: #dbe8f7; color: #1f5fa8; }
 .ls-media .ls-play { position: absolute; left: 34px; bottom: 30px; width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.92); color: #15191f; display: flex; align-items: center; justify-content: center; padding-left: 4px; box-shadow: 0 10px 30px rgba(0,0,0,.25); transition: transform .6s ease; }
 .ls-media:hover .ls-play { transform: scale(1.06); }
 .ls-media .ls-dur { position: absolute; left: 112px; bottom: 50px; font: 700 13px 'Manrope', sans-serif; font-variant-numeric: lining-nums; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.3); }
+.ls-media .ls-play, .ls-media .ls-dur { transition: opacity .5s ease, transform .6s ease; }
+.ls-media.playing .ls-play, .ls-media.playing .ls-dur, .ls-media.paused .ls-dur, .ls-media.paused .ls-play { opacity: 0; }
+.ls-media .ls-ctl { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 14px; padding: 34px 20px 16px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.55)); color: #fff; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+.ls-media.playing .ls-ctl, .ls-media.paused .ls-ctl { opacity: 1; pointer-events: auto; }
+.ls-media .ls-pp { display: flex; width: 34px; height: 34px; align-items: center; justify-content: center; flex: none; }
+.ls-media .ls-pp svg { width: 22px; height: 22px; }
+.ls-media .ls-bar { position: relative; flex: 1; height: 5px; border-radius: 5px; background: rgba(255,255,255,.3); }
+.ls-media .ls-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 5px; background: #f5c542; }
+.ls-media .ls-time { font: 700 12.5px 'Manrope', sans-serif; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
 .ls-media .ls-smp { position: absolute; right: 14px; top: 14px; padding: 5px 10px; border-radius: 14px; background: rgba(0,0,0,.35); font: 600 11px 'Manrope', sans-serif; letter-spacing: .04em; }
 /* text, tags, sections */
 .ls-text { margin-top: 26px; } .ls-text p { margin: 0 0 14px; font: 400 15.5px/1.75 'Manrope', sans-serif; color: var(--ls-soft); }
