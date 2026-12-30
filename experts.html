@@ -3167,13 +3167,13 @@ html.light .mh[data-tier="basic"] .mh-btn:hover, html.light .mh[data-tier="basic
     const qt = (location.search.match(/[?&]tier=(\w+)/) || [])[1];
     const tier = (qt || (m.plan.match(/gold|silver|bronze|basic/i) || ['gold'])[0]).toLowerCase();
     hub.dataset.tier = tier; if (qt) document.getElementById('mhSt').textContent = tier.charAt(0).toUpperCase() + tier.slice(1) + ' member · ' + m.pool;
-    try { sessionStorage.setItem('dosh-member', '1'); } catch (e) {}
+    try { sessionStorage.setItem('dosh-member', '1'); sessionStorage.removeItem('mintdosh-mh-skip'); } catch (e) {}
     document.documentElement.classList.add('is-member'); const nv = document.querySelector('.nav'); window.scrollTo(0, 0); hub.style.setProperty('--mh-top', (nv ? Math.round(nv.getBoundingClientRect().bottom) : 71) + 'px');
     document.documentElement.classList.add('mh-on'); hub.hidden = false; document.body.style.overflow = 'hidden'; requestAnimationFrame(() => hub.classList.add('open'));
     document.getElementById('mhScroll').scrollTop = 0; hub.querySelector('.mh-build').classList.remove('in');
   };
   const close = () => { document.documentElement.classList.remove('mh-on'); hub.classList.remove('open'); document.body.style.overflow = ''; setTimeout(() => hub.hidden = true, 700); };
-  hub.addEventListener('click', e => { if (e.target.closest('[data-mhclose]')) close(); else if (e.target.closest('a[href]:not([href="#"])')) { document.body.style.overflow = ''; } });
+  hub.addEventListener('click', e => { if (e.target.closest('[data-mhclose]')) { try { sessionStorage.setItem('mintdosh-mh-skip', '1'); } catch (x) {} close(); } else if (e.target.closest('a[href]:not([href="#"])')) { document.body.style.overflow = ''; } });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !hub.hidden) close(); });
   /* pre-made cards: drag with a mouse too (touch swipes natively) */
   (function () { const sl = hub.querySelector('.mh-slide'); let x0 = 0, s0 = 0, down = false, moved = false;
@@ -3187,7 +3187,9 @@ html.light .mh[data-tier="basic"] .mh-btn:hover, html.light .mh[data-tier="basic
   sc.addEventListener('scroll', () => { if (bg.getBoundingClientRect().top < innerHeight * .78) b.classList.add('in'); }, { passive: true });
   /* signed-in members: the person icon opens the hub on phones */
   window.isDoshMember = () => { try { return sessionStorage.getItem('dosh-member') === '1'; } catch (e) { return false; } };
-  if (/[?&]hub\b/.test(location.search)) setTimeout(window.openMemberHub, 300);   /* preview: add ?hub to any page */
+  if (/[?&]hub\b/.test(location.search)) setTimeout(window.openMemberHub, 300);
+  /* home page: open straight onto the member home, no flash of the website */
+  if (document.documentElement.classList.contains('mh-boot')) { hub.style.transition = 'none'; window.openMemberHub(); hub.classList.add('open'); void hub.offsetWidth; hub.style.transition = ''; document.documentElement.classList.remove('mh-boot'); }   /* preview: add ?hub to any page */
 })();
 </script>
 <script>
@@ -3981,6 +3983,14 @@ html:not(.light) .sv-go { background: #fff; color: #15191f; } html:not(.light) .
 .sv-rows { display: grid; gap: 22px; }
 .sv-row { display: grid; grid-template-columns: minmax(0, 1fr) 196px; border-radius: 14px; background: var(--sv-side); transition: box-shadow .6s ease; opacity: 0; animation: svIn .8s ease forwards; }
 .sv-row.ft { background: var(--sv-ft); }
+/* services rows: checks (e.g. WWCC) beside the category, rating in the top right corner, rows 20% shorter */
+.sv-svc .sv-mid { padding: 20px 22px 19px; }
+.sv-svc .sv-r1 { flex-wrap: wrap; row-gap: 6px; gap: 10px; }
+.sv-svc .sv-r1 .sv-badges { margin-top: 0; }
+.sv-svc .sv-r1 .sv-rt { margin-left: auto; }
+.sv-svc h3 { margin-top: 10px; }
+.sv-svc .sv-meta { margin-top: 10px; }
+.sv-svc .sv-end { padding: 20px 20px 19px; }
 @keyframes svIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .sv-row { animation: none; opacity: 1; } }
 .sv-mid { min-width: 0; padding: 22px 22px 24px; border-radius: 14px; background: var(--m-card); border: 1px solid var(--m-line); }
@@ -4033,6 +4043,8 @@ html.light .sv-row .sv-save { background: #e2e4e8; }
   .sv-row { grid-template-columns: 1fr; }
   .sv-mid { padding: 18px; } .sv-row h3 { font-size: 18px; }
   .sv-end { flex-direction: row-reverse; align-items: center; padding: 12px 18px; }
+  .sv-svc .sv-mid { padding: 16px 16px 16px; } .sv-svc h3 { margin-top: 8px; } .sv-svc .sv-meta { margin-top: 9px; gap: 6px 14px; } .sv-svc .sv-end { padding: 8px 16px; }
+  .sv-r1h .sv-hl { order: 1; } .sv-r1h .sv-badges { order: 2; flex-basis: 100%; }   /* health rows: the label sits top right, the checks go underneath */
 }
 </style>
 <style>
