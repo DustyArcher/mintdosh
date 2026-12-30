@@ -3768,12 +3768,12 @@ html:not(.light) .vm-cadd button { background: #fff; color: #15191f; }
 })();
 </script>
 <!--lsg--><style>
-/* Learn · Share · Grow script (on once the licensed font has loaded) */
+/* Learn · Share · Grow script, Great Vibes (on once the font has loaded) */
 .hero h1 .lsg { display: none; }
 html.lsg-on body .hero h1 { overflow: visible !important; }
 html.lsg-on .hero h1 > span:nth-child(1), html.lsg-on .hero h1 > span:nth-child(3) { position: relative; z-index: 1; }
 html.lsg-on .hero h1 > span.lsg-l { position: relative; z-index: 0; color: transparent !important; -webkit-text-fill-color: transparent !important; }
-html.lsg-on .hero h1 .lsg { position: absolute !important; display: inline-block !important; left: -.02em; top: 50%; transform: translateY(-60%) !important; white-space: nowrap !important;
+html.lsg-on .hero h1 .lsg { position: absolute !important; display: inline-block !important; left: -.02em; top: 50%; transform: translateY(-54%) !important; white-space: nowrap !important;
   pointer-events: none; line-height: 1 !important; animation: none !important; opacity: 1 !important;
   font-family: 'LsgScript', cursive; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 2em;
   color: #454c58; -webkit-text-fill-color: #454c58; background: none; text-shadow: none; transition: color .8s ease, -webkit-text-fill-color .8s ease; }
@@ -3781,11 +3781,11 @@ html.lsg-on.light .hero h1 .lsg { color: #c3c8d0; -webkit-text-fill-color: #c3c8
 html.lsg-on .hero h1 .lsg .dt { display: inline !important; animation: none !important; font-family: 'Cormorant Garamond', serif; font-size: .45em; margin: 0 .3em; position: relative; top: -.12em; }
 </style>
 <script>
-(function () {   /* the script is 85% as wide as line 1 on every screen; nothing changes if the font file isn't there */
+(function () {   /* the script is 90% as wide as line 1 on every screen; nothing changes if the font file isn't there */
   var g = document.querySelector('.hero h1 .lsg'), l1 = document.querySelector('.hero h1 > span:nth-child(1)');
   if (!g || !l1 || !window.FontFace || !document.fonts) return;
   function fit() { var r = document.createRange(); r.selectNodeContents(l1); var w1 = r.getBoundingClientRect().width; if (!w1) return;
-    g.style.fontSize = '100px'; var w = g.getBoundingClientRect().width; if (w) g.style.fontSize = (100 * w1 * 0.85 / w).toFixed(1) + 'px'; }
+    g.style.fontSize = '100px'; var w = g.getBoundingClientRect().width; if (w) g.style.fontSize = (100 * w1 * 0.90 / w).toFixed(1) + 'px'; }
   new FontFace('LsgScript', "url('assets/fonts/lsg-script.woff2') format('woff2')").load().then(function (f) {
     document.fonts.add(f); document.documentElement.classList.add('lsg-on'); fit();
     addEventListener('resize', fit); addEventListener('load', fit); document.fonts.ready.then(fit);
