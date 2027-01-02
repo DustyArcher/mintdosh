@@ -1840,14 +1840,14 @@ html:not(.is-member) .gate { display: flex; } html:not(.is-member) #stage { visi
   drawPie(); drawDays();
 
   /* bar charts with Week / Month, drawn like the DoshPool "Active referrers" chart */
-  var CH = { er: { d: {"w": [410, 360, 420, 450, 400, 470, 440, 480, 430, 500, 520, 140], "m": [380, 450, 520, 610, 700, 820, 940, 1180, 1420, 1660, 1862, 140]}, lbl: ["Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan"], bw: .855, money: true, cap: { w: 'this week so far', m: 'this month so far' }, r: 'm' },
-             vw: { d: { w: [18,22,19,26,31,28,35,33,38,41,37,44,40,47,52,49,55,58,61,57,64,69,66,72,75,81,86,104], m: [210, 268, 312, 366, 433, 496] }, lbl: ["Aug", "Sep", "Oct", "Nov", "Dec", "Jan"], money: false, cap: { w: 'this week', m: 'this month' }, r: 'm' } };
+  var CH = { er: { d: {"w": [120, 180, 150, 210, 240, 190, 260, 230, 280, 310, 260, 330, 300, 350, 320, 380, 410, 360, 420, 450, 400, 470, 440, 480, 430, 500, 520, 140], "m": [380, 450, 520, 610, 700, 820, 940, 1180, 1420, 1660, 1862, 140]}, lbl: ["Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan"], bw: .855, money: true, cap: { w: 'this week so far', m: 'this month so far' }, r: 'm' },
+             vw: { d: { w: [18,22,19,26,31,28,35,33,38,41,37,44,40,47,52,49,55,58,61,57,64,69,66,72,75,81,86,104], m: [96, 118, 131, 150, 162, 188, 210, 268, 312, 366, 433, 496] }, lbl: ["Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan"], bw: .855, money: false, cap: { w: 'this week', m: 'this month' }, r: 'm' } };
   function draw(k) { var c = CH[k], el = $(k + 'Chart'); if (!el) return; var W = el.clientWidth, Hh = el.clientHeight; if (!W || !Hh) return;
     var d = c.d[c.r], mx = Math.max.apply(null, d), top = Math.ceil(mx * 1.15 / 10) * 10, padL = 40, padB = 18, cw = W - padL, ch = Hh - padB;
     var bw = cw / d.length, gap = Math.max(3, bw * (c.r === 'w' ? .42 : .58)), g = '';
     [0, top / 3, top * 2 / 3, top].map(Math.round).forEach(function (v) { var y = ch - v / top * ch;
       g += '<line class="ar-grid" x1="' + padL + '" x2="' + W + '" y1="' + y + '" y2="' + y + '"/><text class="ar-lbl" x="' + (padL - 6) + '" y="' + (y + 3) + '" text-anchor="end">' + (c.money ? '$' : '') + v + '</text>'; });
-    if (c.bw) gap = Math.max(4, bw - c.bw * (cw / 6) * .42); /* 10% narrower than the old 6-bar chart */
+    if (c.bw && c.r === 'm') gap = Math.max(4, bw - c.bw * (cw / 6) * .42); /* 10% narrower than the old 6-bar chart */
     var bars = d.map(function (v, i) { var h = Math.max(2, v / top * ch), x = padL + i * bw + gap / 2;
       var lbl = c.r === 'w' ? ((i + 1) % 6 === 1 || i === d.length - 1 ? '<text class="ar-lbl" x="' + (x + (bw - gap) / 2) + '" y="' + (Hh - 4) + '" text-anchor="middle">W' + (i + 1) + '</text>' : '') : '<text class="ar-lbl" x="' + (x + (bw - gap) / 2) + '" y="' + (Hh - 4) + '" text-anchor="middle">' + c.lbl[i] + '</text>';
       return '<rect class="ar-bar' + (i === d.length - 1 ? ' last' : '') + '" style="fill:url(#' + k + (i === d.length - 1 ? 'G2' : 'G1') + ')" x="' + x + '" y="' + (ch - h) + '" width="' + (bw - gap) + '" height="' + h + '" rx="2.5"/>' + lbl; }).join('');
